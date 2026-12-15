@@ -1,0 +1,14 @@
+<section class="section side copylc-library-history" aria-label="{{ _('copylc.libraryHistory') }}">
+  {% if handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+    <div class="section__body" data-copylc-library-history data-records-url="{{ url('record_main', query={uidOrName:handler.user._id}) }}" data-profile-url="{{ url('user_detail', uid=handler.user._id) }}">
+      <h3>{{ _('copylc.libraryUnresolved') }}</h3>
+      <p data-copylc-library-unresolved role="status" aria-live="polite">{{ _('copylc.activityLoading') }}</p>
+      <h3>{{ _('copylc.libraryLatest') }}</h3>
+      <p data-copylc-library-latest role="status" aria-live="polite">{{ _('copylc.activityLoading') }}</p>
+      <button type="button" class="copylc-button" data-copylc-library-retry hidden>{{ _('copylc.activityRetry') }}</button>
+      <noscript>{{ _('copylc.libraryHistoryScript') }}</noscript>
+    </div>
+  {% else %}
+    <div class="section__body"><p>{{ _('copylc.libraryHistoryLogin') }}</p><a href="{{ url('user_login') }}">{{ _('Login') }}</a></div>
+  {% endif %}
+</section>

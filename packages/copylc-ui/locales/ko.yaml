@@ -1,0 +1,342 @@
+copylc.practice: 연습과 성장
+copylc.category.动态规划: '동적 계획법'
+copylc.category.LCS: 'LCS'
+copylc.category.LIS: 'LIS'
+copylc.category.背包: '배낭 문제'
+copylc.category.单调性DP: '단조성 DP'
+copylc.category.环形DP: '원형 DP'
+copylc.category.树形DP: '트리 DP'
+copylc.category.状态压缩DP: '비트마스크 DP'
+copylc.category.搜索: '탐색'
+copylc.category.枚举: '완전 탐색'
+copylc.category.搜索与剪枝: '탐색과 가지치기'
+copylc.category.启发式搜索: '휴리스틱 탐색'
+copylc.category.DLX: 'DLX'
+copylc.category.双向搜索: '양방향 탐색'
+copylc.category.折半搜索: '중간에서 만나기'
+copylc.category.记忆化搜索: '메모이제이션 탐색'
+copylc.category.模拟退火: '담금질 기법'
+copylc.category.计算几何: '계산 기하'
+copylc.category.半平面交: '반평면 교집합'
+copylc.category.凸包: '볼록 껍질'
+copylc.category.几何图形的交与并: '도형의 교집합과 합집합'
+copylc.category.旋转卡壳: '회전하는 캘리퍼스'
+copylc.category.点定位: '점 위치 찾기'
+copylc.category.坐标变换: '좌표 변환'
+copylc.category.离散化与扫描: '좌표 압축과 스위핑'
+copylc.category.反演: '반전'
+copylc.category.Voronoi图: '보로노이 다이어그램'
+copylc.category.平面图的对偶图: '평면 그래프의 쌍대 그래프'
+copylc.category.三角剖分: '삼각분할'
+copylc.category.梯形剖分: '사다리꼴 분할'
+copylc.category.几何知识: '기하 기초'
+copylc.category.贪心: '그리디'
+copylc.category.树结构: '트리'
+copylc.category.最近公共祖先: '최소 공통 조상'
+copylc.category.生成树: '스패닝 트리'
+copylc.category.次小生成树: '두 번째 최소 스패닝 트리'
+copylc.category.DFS序列: 'DFS 순서'
+copylc.category.树上倍增: '이진 리프팅'
+copylc.category.树的分治: '트리 분할 정복'
+copylc.category.树链剖分: '헤비 라이트 분할'
+copylc.category.Link-Cut-Tree: '링크 컷 트리'
+copylc.category.图结构: '그래프'
+copylc.category.Floyd: '플로이드'
+copylc.category.Dijkstra: '다익스트라'
+copylc.category.SPFA: 'SPFA'
+copylc.category.负权边: '음수 가중치 간선'
+copylc.category.平面图: '평면 그래프'
+copylc.category.二分图: '이분 그래프'
+copylc.category.二分图匹配: '이분 매칭'
+copylc.category.最短路: '최단 경로'
+copylc.category.差分约束: '차분 제약'
+copylc.category.拓扑排序: '위상 정렬'
+copylc.category.网络流: '네트워크 플로'
+copylc.category.强连通分量: '강한 연결 요소'
+copylc.category.割点割边: '단절점과 단절선'
+copylc.category.欧拉回路: '오일러 회로'
+copylc.category.2-SAT: '2-SAT'
+copylc.category.数论: '정수론'
+copylc.category.素数判定: '소수 판별'
+copylc.category.欧几里得算法: '유클리드 알고리즘'
+copylc.category.不定方程: '디오판토스 방정식'
+copylc.category.数位统计: '자릿수 세기'
+copylc.category.解线性同余方程: '일차 합동식'
+copylc.category.baby-step-giant-step: '아기 걸음 거인 걸음'
+copylc.category.Pell方程: '펠 방정식'
+copylc.category.大整数质因数分解: '큰 정수의 소인수분해'
+copylc.category.勾股方程: '피타고라스 방정식'
+copylc.category.积性函数: '곱셈적 함수'
+copylc.category.Fibonacci数列: '피보나치 수열'
+copylc.category.模拟: '시뮬레이션'
+copylc.category.数据结构: '자료 구조'
+copylc.category.栈: '스택'
+copylc.category.队列: '큐'
+copylc.category.链表: '연결 리스트'
+copylc.category.单调队列: '단조 큐'
+copylc.category.并查集: '분리 집합'
+copylc.category.堆: '힙'
+copylc.category.平衡树: '균형 트리'
+copylc.category.线段树: '세그먼트 트리'
+copylc.category.树状数组: '펜윅 트리'
+copylc.category.树套树: '중첩 트리'
+copylc.category.四分树: '쿼드 트리'
+copylc.category.划分树: '분할 트리'
+copylc.category.归并树: '머지 소트 트리'
+copylc.category.替罪羊树: '스케이프고트 트리'
+copylc.category.左偏树: '레프티스트 트리'
+copylc.category.k-d树: 'k-d 트리'
+copylc.category.块状链表: '블록 연결 리스트'
+copylc.category.Hashing: '해싱'
+copylc.category.函数式编程: '함수형 프로그래밍'
+copylc.category.博弈论: '게임 이론'
+copylc.category.巴什博弈: '배시 게임'
+copylc.category.尼姆博弈: '님 게임'
+copylc.category.威佐夫博弈: '위토프 게임'
+copylc.category.斐波那契博弈: '피보나치 게임'
+copylc.category.SG定理: '스프라그 그런디 정리'
+copylc.category.字符串: '문자열'
+copylc.category.KMP: 'KMP'
+copylc.category.后缀数据结构: '접미사 자료 구조'
+copylc.category.Trie树: '트라이'
+copylc.category.AC自动机: '아호 코라식'
+copylc.category.Manacher: '매내처'
+copylc.category.表达式处理: '수식 처리'
+copylc.category.最小表示法: '최소 표현'
+copylc.category.组合数学: '조합론'
+copylc.category.鸽笼: '비둘기집 원리'
+copylc.category.生成函数: '생성 함수'
+copylc.category.容斥原理: '포함 배제 원리'
+copylc.category.康托展开: '칸토어 전개'
+copylc.category.Catalan数列: '카탈란 수'
+copylc.category.Stirling数: '스털링 수'
+copylc.category.差分: '차분'
+copylc.category.Polya定理: '폴리야 계수 정리'
+copylc.category.线性代数: '선형대수'
+copylc.category.矩阵乘法: '행렬 곱셈'
+copylc.category.高斯消元: '가우스 소거법'
+copylc.category.线性规划: '선형 계획법'
+copylc.category.高精度: '임의 정밀도'
+copylc.category.FFT: 'FFT'
+copylc.category.递推: '점화식'
+copylc.category.概率论: '확률론'
+copylc.category.随机化: '무작위 알고리즘'
+copylc.category.NPC: 'NP 완전'
+copylc.category.其他: '기타'
+copylc.category.二分查找: '이분 탐색'
+copylc.category.三分查找: '삼분 탐색'
+copylc.category.双指针扫描: '투 포인터'
+copylc.category.分治: '분할 정복'
+copylc.category.分块: '블록 분할'
+copylc.category.RMQ: 'RMQ'
+copylc.category.快速幂: '빠른 거듭제곱'
+copylc.category.数学: '수학'
+copylc.category.排序: '정렬'
+copylc.category.构造: '구성적 알고리즘'
+copylc.category.打表: '전처리'
+copylc.category.位运算: '비트 연산'
+copylc.category.离散化: '좌표 압축'
+copylc.category.莫队: '모스 알고리즘'
+copylc.problemCover: 문제 표지
+copylc.coverPreview: 목록 배경 미리보기
+copylc.coverError: 이미지를 읽거나 표지를 준비할 수 없습니다.
+Hint::icon::difficulty: >-
+  <table class="copylc-difficulty-rubric">
+  <thead><tr><th scope="col">등급</th><th scope="col">수준</th><th scope="col">지식 범위와 대표 알고리즘</th></tr></thead>
+  <tbody>
+  <tr><th scope="row"><span data-difficulty="1-2">1</span></th><td>입문</td><td>입출력, 순차·분기·반복, 기본 연산, 고정 출력, 간단한 공식과 1차원 시뮬레이션</td></tr>
+  <tr><th scope="row"><span data-difficulty="1-2">2</span></th><td>기초−</td><td>배열 순회, 기본 문자열 처리, 정렬, 열거, 간단한 점화식, 함수와 구조체</td></tr>
+  <tr><th scope="row"><span data-difficulty="3-4">3</span></th><td>기초/중급−</td><td>이분 탐색, 누적 합과 차분, 스택과 큐, DFS/BFS, 서로소 집합, 소수 체, 최대공약수, 큰 정수, 선형 DP와 배낭 문제 입문</td></tr>
+  <tr><th scope="row"><span data-difficulty="3-4">4</span></th><td>기초+/중급</td><td>최단 경로, 최소 신장 트리, 위상 정렬, 트리 순회, 구간·트리 DP 입문, 빠른 거듭제곱, 합동식과 기초 조합론</td></tr>
+  <tr><th scope="row"><span data-difficulty="5">5</span></th><td>중급+/지역 선발−</td><td>세그먼트·펜윅 트리, 단조 최적화, KMP와 문자열 해싱, LCA와 이진 리프팅, SCC와 단절점, 이분 매칭, 비트마스크·자릿수 DP, 행렬 거듭제곱</td></tr>
+  <tr><th scope="row"><span data-difficulty="6-8">6</span></th><td>지역 선발/NOI−</td><td>균형 트리, 헤비라이트 분해, 아호 코라식, 접미사 배열, 네트워크·최소 비용 유량, 센트로이드 분해, CDQ, 뫼비우스 반전, 영속 자료 구조</td></tr>
+  <tr><th scope="row"><span data-difficulty="6-8">7</span></th><td>NOI</td><td>링크 컷 트리, 접미사 오토마톤, 생성함수와 다항식, FWT, 볼록 껍질과 반평면 교차, 동적 DP</td></tr>
+  <tr><th scope="row"><span data-difficulty="6-8">8</span></th><td>NOI+/CTSC</td><td>고급 다항식, 벌리캠프 매시, 최소 방향 신장 트리, 일반 그래프 매칭, 고급 기하와 복합 알고리즘</td></tr>
+  <tr><th scope="row"><span data-difficulty="9">9</span></th><td>국가대표 훈련/IOI</td><td>여러 고급 알고리즘의 조합, 어려운 구성과 증명, 상호작용·통신 문제</td></tr>
+  <tr><th scope="row"><span data-difficulty="10">10</span></th><td>연구</td><td>미해결 문제와 연구 수준 알고리즘</td></tr>
+  </tbody></table>
+  Hydro의 문제 난이도는 제출 수, 정답률, 각 제출의 시간과 채점 결과를 종합하여 계산되며 정확하지 않을 수 있습니다.
+  <span class="copylc-difficulty-legend" role="list">
+  <span role="listitem" data-difficulty="0">＜1</span>
+  <span role="listitem" data-difficulty="1-2">1~2</span>
+  <span role="listitem" data-difficulty="3-4">3~4</span>
+  <span role="listitem" data-difficulty="5">5</span>
+  <span role="listitem" data-difficulty="6-8">6~8</span>
+  <span role="listitem" data-difficulty="9">9</span>
+  <span role="listitem" data-difficulty="10">10</span>
+  <span role="listitem" data-difficulty="11+">＞10</span>
+  </span>
+copylc.libraryTools: 도구
+copylc.libraryHistory: 연습 계속하기
+copylc.libraryUnresolved: 최근 미해결 문제
+copylc.libraryLatest: 마지막으로 시도한 문제
+copylc.libraryHistoryEmpty: 해당하는 문제가 없습니다.
+copylc.libraryHistoryScope: 일반 연습 제출만 포함합니다. 이미 통과한 문제는 미해결 문제에서 제외됩니다.
+copylc.libraryHistoryLogin: 로그인하여 최근 연습 문제를 확인하세요.
+copylc.libraryHistoryScript: 연습 기록을 보려면 JavaScript를 활성화하세요.
+setting_markdown: Markdown 편집기
+setting_highlight: 코드 구문 강조
+Rounded Corners: 둥근 모서리
+Skip Animation: 애니메이션 건너뛰기
+Enable Time Ago: 상대 시간 표시
+Font Family: 본문 글꼴
+Code Font Family: 코드 글꼴
+Preferred Editor Type: 기본 편집기 유형
+Show Invisible Characters: 보이지 않는 문자 표시
+Auto Format Code: 코드 자동 서식 지정
+Split View: 분할 보기
+Monaco Editor: Monaco 편집기
+preference.codeLang: 기본 코드 언어
+codeLang: 기본 코드 언어
+Theme: 색상 테마
+Light: 밝은 모드
+Dark: 어두운 모드
+Timezone: 시간대
+copylc.editorTransparentBackground: 편집기 배경 투명하게 하기
+copylc.editorFullscreen: 전체 화면
+copylc.editorRestore: 창 크기 복원
+copylc.editorCloseSettings: 코드 편집기로 돌아가기
+copylc.editorTerminal: 터미널
+copylc.submissionOutcome: '채점 결과: {0}'
+copylc.bubbles: 거품
+copylc.ripples: 잔물결
+copylc.waves: 파도
+copylc.waveDescription: 점 위로 빛의 파도가 지나가며 부드러운 흐름을 만듭니다. 시스템의 동작 줄이기 설정을 따릅니다.
+copylc.waveMultiplierHelp: 속도를 높이면 파도가 더 자주 나타나고, 밀도를 높이면 점이 더 촘촘해집니다. 점의 이동과 파도의 확산 속도는 유지됩니다.
+copylc.rippleDescription: 부드러운 원형 잔물결이 천천히 퍼졌다 사라집니다. 시스템의 동작 줄이기 설정을 따릅니다.
+copylc.rippleSizeHelp: 잔물결의 시작 크기를 조절합니다. 값이 클수록 더 넓게 퍼집니다.
+copylc.imageBackground: 사용자 지정 이미지 배경
+copylc.enableImageBackground: 이미지 배경 사용
+copylc.imageDescription: 원하는 이미지로 페이지를 꾸며 보세요. SVG도 지원하며 이미지는 이 브라우저에만 저장되고 업로드되지 않습니다. 사용하면 동적 배경을 대체합니다. 긴 이미지는 페이지와 함께 스크롤하며 시스템의 동작 줄이기 설정을 따릅니다.
+copylc.imageChoose: 배경 이미지 선택
+copylc.imageNoSelection: 선택한 이미지 없음
+copylc.imageRemove: 배경 이미지 삭제
+copylc.imageLoading: 배경을 설정하는 중…
+copylc.imageInvalid: 이미지를 열 수 없습니다. 다른 이미지나 SVG 파일을 선택하세요.
+copylc.imageUnavailable: 배경 이미지를 사용할 수 없습니다. 이미지를 다시 선택하세요.
+copylc.imageUnsaved: 배경을 저장하지 못했습니다. 새로고침 후 다시 설정해야 할 수 있습니다.
+copylc.dynamicBackground: 동적 배경
+copylc.enableDynamicBackground: 동적 배경 사용
+copylc.backgroundTheme: 배경 테마
+copylc.bubbleDescription: 가볍게 떠오르는 거품이 페이지에 생동감을 더합니다. 설정은 이 브라우저에 자동 저장되며 시스템의 동작 줄이기 설정을 따릅니다.
+copylc.bubbleColors: 색상과 팔레트
+copylc.bubbleFollowTheme: 현재 테마 색상 사용
+copylc.bubbleColor: '색상 {0}'
+copylc.bubbleAddColor: 색상 추가
+copylc.bubbleRemoveColor: 삭제
+copylc.bubbleRemoveColorLabel: '색상 {0} 삭제'
+copylc.bubbleMinDiameter: 최소 지름
+copylc.bubbleMaxDiameter: 최대 지름
+copylc.bubbleSpeed: 애니메이션 속도
+copylc.bubbleSizeHelp: 거품의 전체 크기를 조절합니다. 100%가 기본 크기입니다.
+copylc.backgroundSize: 크기
+copylc.backgroundEffectiveSize: '{0}% (실제 {1}%)'
+copylc.bubbleReset: 동적 배경 초기화
+copylc.explore: 둘러보기
+copylc.documents: 문서
+copylc.allProblems: 모든 문제
+copylc.community: 커뮤니티
+copylc.learn: 다음 도약을 준비하세요
+copylc.learnDescription: 문제를 탐색하고 실력을 쌓으며 커뮤니티와 함께 배우세요.
+copylc.new15: 이번 달 새 문제
+copylc.calendar: 연습 달력
+copylc.calendarNote: 강조 표시는 오늘을 나타내며 연습 완료 여부를 의미하지 않습니다.
+copylc.skip: 본문으로 건너뛰기
+copylc.sort: 문제 정렬
+copylc.workspace: 작업 공간
+copylc.loadingEditor: 편집기를 불러오는 중…
+copylc.saved: 이 기기에 저장됨
+copylc.unsaved: 로컬 저장소를 사용할 수 없음
+copylc.runFirst: 코드를 실행하면 여기에 결과가 표시됩니다.
+copylc.editorFallback: 편집기를 사용할 수 없습니다. 텍스트 편집기로 계속 작업할 수 있습니다.
+copylc.contact: 연락처
+copylc.activityNote: 아래 활동 차트는 최근 1년간의 일별 제출 기록을 보여 줍니다.
+copylc.activityTitle: 제출 활동
+copylc.activitySummary: '제출 {0}회 · 활동 {1}일 · 최장 연속 {2}일'
+copylc.activityDay: '{0}: 제출 {1}회'
+copylc.activityLess: 적음
+copylc.activityMore: 많음
+copylc.activityProblems: '{0}의 문제'
+copylc.activityLoading: 문제를 불러오는 중…
+copylc.activityProblemScope: 같은 문제는 한 번만 표시하며 현재 열람 권한이 있는 문제만 보여 줍니다.
+copylc.activityEmpty: 이 날짜에 현재 열람할 수 있는 문제가 없습니다.
+copylc.activityLoadError: 문제를 불러올 수 없습니다. 로그인 상태와 열람 권한을 확인한 뒤 다시 시도하세요.
+copylc.activityRetry: 다시 시도
+copylc.activityClose: 닫기
+copylc.activityLoadMore: 더 불러오기
+copylc.activityUnavailable: 일별 제출 통계를 사용할 수 없거나 열람 권한이 없습니다.
+copylc.activityKeyboard: 칸에 마우스를 올리거나 탭하거나 초점을 맞추면 일별 제출을 볼 수 있습니다. 방향키로 날짜를 이동하고 Home과 End로 첫날과 마지막 날로 이동하세요.
+copylc.activityScope: 이 그룹에서 열람할 수 있는 모든 제출을 집계하며 오답과 반복 제출도 포함합니다. 자체 테스트와 데이터 생성은 제외하며 표시된 시간대를 사용합니다.
+copylc.running: 채점을 기다리는 중…
+copylc.connectionClosed: 실시간 업데이트를 사용할 수 없습니다. 제출 기록에서 상태를 확인하세요.
+copylc.connectionError: 채점 업데이트를 읽을 수 없습니다. 제출 기록에서 자세한 내용을 확인하세요.
+copylc.noLanguages: 사용할 수 있는 제출 언어가 없습니다.
+copylc.selectLanguage: 언어 선택
+copylc.month: 월
+copylc.day: 일
+copylc.today: 오늘
+copylc.acceptance: 정답률
+copylc.noSubmission: 아직 제출 기록이 없습니다.
+copylc.problemList: 문제 목록
+copylc.width: 문제 설명 너비
+copylc.switchToLight: 테마 전환
+copylc.switchToDark: 테마 전환
+copylc.expandNavigation: 탐색 모음 펼치기
+copylc.collapseNavigation: 탐색 모음 접기
+copylc.moveNavigation: 탐색 모음 이동
+copylc.moveNavigationHelp: 창 가장자리로 끌어 놓으세요. 방향키로 바로 고정하거나 클릭 또는 Enter로 위치를 선택할 수 있습니다. Escape로 끌기를 취소합니다.
+copylc.navigationPosition: 탐색 모음 위치
+copylc.dockTop: 위쪽에 고정
+copylc.dockLeft: 왼쪽에 고정
+copylc.dockBottom: 아래쪽에 고정
+copylc.dockRight: 오른쪽에 고정
+copylc.copyHitokoto: 한마디 복사
+copylc.copied: 복사됨
+copylc.copyUnavailable: 한마디를 아직 불러오는 중입니다
+copylc.copyFailed: 복사하지 못했습니다. 텍스트를 직접 선택하세요.
+copylc.profileLoginRequired: 자세한 프로필을 보려면 로그인하세요.
+copylc.swapPanes: 문제와 코드 위치 바꾸기
+copylc.swapPanesHelp: 이 손잡이를 다른 카드로 끌거나 클릭 또는 Enter를 눌러 위치를 바꾸세요. Escape로 끌기를 취소합니다.
+copylc.resizePanes: 문제와 코드 영역 크기 조절
+copylc.pretestSample: 예제 {0}
+copylc.pretestManual: 직접 입력
+copylc.pretestGroups: 자체 테스트 묶음
+copylc.pretestCompleted: 실행 완료 (정답 확인 안 함)
+copylc.pretestNoCheck: 자체 테스트는 프로그램만 실행하며 정답은 확인하지 않습니다.
+copylc.pretestNoSamples: 완전한 입력·출력 예제 쌍을 찾지 못했습니다. 왼쪽에 입력을 작성하고 다시 실행하세요. 실제 출력은 오른쪽에 표시됩니다.
+copylc.pretestInputPlaceholder: 사용자 지정 테스트 입력
+copylc.pretestOutput: 실제 출력 (표준 오류 포함)
+copylc.pretestUsage: '실행 시간: {0} · 메모리: {1}'
+copylc.pretestUnavailable: 제공되지 않음
+copylc.lightTheme: 밝게
+copylc.darkTheme: 어둡게
+copylc.codeTemplate: 코드 템플릿
+copylc.editorTheme: 편집기 테마
+copylc.themeLoading: 편집기 테마를 불러오는 중…
+copylc.themeLoadError: 편집기 테마를 불러올 수 없습니다. 다시 선택하거나 적용을 눌러 재시도하세요.
+copylc.applySettings: 적용
+copylc.settingsError: 편집기 설정을 저장할 수 없습니다. 다시 시도하세요.
+copylc.fontSize: 글자 크기
+copylc.tabSize: 들여쓰기 너비
+copylc.componentAppearance: 페이지 구성 요소
+copylc.dynamicNavigation: 동적 탐색 모음
+copylc.navigationStyle: 탐색 모음 스타일
+copylc.navigationOpacity: 동적 탐색 모음 불투명도
+copylc.navigationOpacityHelp: 동적 탐색 모음의 배경 농도를 조절합니다. 값을 낮추면 뒤쪽 페이지가 더 잘 보이며 아이콘과 텍스트는 선명하게 유지됩니다.
+copylc.rectangularNavigation: 직사각형
+copylc.dynamicNavigationOption: 동적
+copylc.dynamicNavigationHelp: 기본 직사각형 또는 반투명 동적 스타일을 선택하세요. 동적 스타일은 아이콘에 마우스를 올리거나 키보드 초점을 맞추면 이름을 표시합니다. 두 스타일 모두 창 가장자리로 이동할 수 있습니다.
+copylc.componentBackgroundOpacity: 구성 요소 배경 불투명도
+copylc.componentBackgroundOpacityHelp: 구성 요소와 투명 모드 편집기의 배경을 조절합니다. 흐림 효과는 50%에서 최대가 됩니다. 배경색은 10%를 넘으면 서서히 진해지기 시작하고, 이후 더 빠르게 진해져 100%에서 완전히 불투명해집니다.
+copylc.bubbleDensity: 생성 밀도
+copylc.backgroundMultiplierHelp: 속도는 애니메이션의 빠르기를, 밀도는 새 원이 나타나는 빈도를 조절합니다. 값이 클수록 배경이 더 활발해집니다. 1×가 기본 설정입니다.
+copylc.libraryView: 문제 배치
+copylc.libraryDetailed: 상세
+copylc.libraryCards: 카드
+copylc.libraryPreview: 상세 정보 미리보기
+copylc.libraryNoScore: 아직 점수가 없습니다
+copylc.libraryJudgePoints: 테스트 케이스
+copylc.libraryNoJudgePoints: 테스트 케이스별 결과가 없습니다
+copylc.libraryJudgePointsError: 테스트 케이스를 불러오지 못했습니다
+copylc.pageTransition: 페이지 전환 애니메이션
+copylc.pageTransitionHelp: 클릭한 위치에서 원이 퍼지는 전환 효과를 사용합니다. 끄면 서서히 나타나고 사라집니다.

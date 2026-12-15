@@ -1,0 +1,342 @@
+copylc.practice: 練習與進步
+copylc.category.动态规划: '動態規劃'
+copylc.category.LCS: 'LCS'
+copylc.category.LIS: 'LIS'
+copylc.category.背包: '背包'
+copylc.category.单调性DP: '單調性DP'
+copylc.category.环形DP: '環形DP'
+copylc.category.树形DP: '樹形DP'
+copylc.category.状态压缩DP: '狀態壓縮DP'
+copylc.category.搜索: '搜尋'
+copylc.category.枚举: '枚舉'
+copylc.category.搜索与剪枝: '搜尋與剪枝'
+copylc.category.启发式搜索: '啟發式搜尋'
+copylc.category.DLX: 'DLX'
+copylc.category.双向搜索: '雙向搜尋'
+copylc.category.折半搜索: '折半搜尋'
+copylc.category.记忆化搜索: '記憶化搜尋'
+copylc.category.模拟退火: '模擬退火'
+copylc.category.计算几何: '計算幾何'
+copylc.category.半平面交: '半平面交'
+copylc.category.凸包: '凸包'
+copylc.category.几何图形的交与并: '幾何圖形的交與併'
+copylc.category.旋转卡壳: '旋轉卡尺'
+copylc.category.点定位: '點定位'
+copylc.category.坐标变换: '座標變換'
+copylc.category.离散化与扫描: '離散化與掃描'
+copylc.category.反演: '反演'
+copylc.category.Voronoi图: 'Voronoi圖'
+copylc.category.平面图的对偶图: '平面圖的對偶圖'
+copylc.category.三角剖分: '三角剖分'
+copylc.category.梯形剖分: '梯形剖分'
+copylc.category.几何知识: '幾何知識'
+copylc.category.贪心: '貪心'
+copylc.category.树结构: '樹結構'
+copylc.category.最近公共祖先: '最近共同祖先'
+copylc.category.生成树: '生成樹'
+copylc.category.次小生成树: '次小生成樹'
+copylc.category.DFS序列: 'DFS序列'
+copylc.category.树上倍增: '樹上倍增'
+copylc.category.树的分治: '樹的分治'
+copylc.category.树链剖分: '樹鏈剖分'
+copylc.category.Link-Cut-Tree: 'Link-Cut Tree'
+copylc.category.图结构: '圖結構'
+copylc.category.Floyd: 'Floyd'
+copylc.category.Dijkstra: 'Dijkstra'
+copylc.category.SPFA: 'SPFA'
+copylc.category.负权边: '負權邊'
+copylc.category.平面图: '平面圖'
+copylc.category.二分图: '二分圖'
+copylc.category.二分图匹配: '二分圖匹配'
+copylc.category.最短路: '最短路'
+copylc.category.差分约束: '差分約束'
+copylc.category.拓扑排序: '拓撲排序'
+copylc.category.网络流: '網路流'
+copylc.category.强连通分量: '強連通分量'
+copylc.category.割点割边: '割點割邊'
+copylc.category.欧拉回路: '歐拉迴路'
+copylc.category.2-SAT: '2-SAT'
+copylc.category.数论: '數論'
+copylc.category.素数判定: '質數判定'
+copylc.category.欧几里得算法: '歐幾里得演算法'
+copylc.category.不定方程: '不定方程'
+copylc.category.数位统计: '數位統計'
+copylc.category.解线性同余方程: '解線性同餘方程'
+copylc.category.baby-step-giant-step: 'Baby-step giant-step'
+copylc.category.Pell方程: 'Pell方程'
+copylc.category.大整数质因数分解: '大整數質因數分解'
+copylc.category.勾股方程: '勾股方程'
+copylc.category.积性函数: '積性函數'
+copylc.category.Fibonacci数列: 'Fibonacci數列'
+copylc.category.模拟: '模擬'
+copylc.category.数据结构: '資料結構'
+copylc.category.栈: '堆疊'
+copylc.category.队列: '佇列'
+copylc.category.链表: '鏈結串列'
+copylc.category.单调队列: '單調佇列'
+copylc.category.并查集: '並查集'
+copylc.category.堆: '堆積'
+copylc.category.平衡树: '平衡樹'
+copylc.category.线段树: '線段樹'
+copylc.category.树状数组: '樹狀陣列'
+copylc.category.树套树: '樹套樹'
+copylc.category.四分树: '四分樹'
+copylc.category.划分树: '劃分樹'
+copylc.category.归并树: '合併排序樹'
+copylc.category.替罪羊树: '替罪羊樹'
+copylc.category.左偏树: '左偏樹'
+copylc.category.k-d树: 'k-d樹'
+copylc.category.块状链表: '區塊鏈結串列'
+copylc.category.Hashing: '雜湊'
+copylc.category.函数式编程: '函數式程式設計'
+copylc.category.博弈论: '賽局理論'
+copylc.category.巴什博弈: '巴什賽局'
+copylc.category.尼姆博弈: '尼姆賽局'
+copylc.category.威佐夫博弈: '威佐夫賽局'
+copylc.category.斐波那契博弈: '費波那契賽局'
+copylc.category.SG定理: 'Sprague-Grundy定理'
+copylc.category.字符串: '字串'
+copylc.category.KMP: 'KMP'
+copylc.category.后缀数据结构: '後綴資料結構'
+copylc.category.Trie树: 'Trie樹'
+copylc.category.AC自动机: 'AC自動機'
+copylc.category.Manacher: 'Manacher'
+copylc.category.表达式处理: '運算式處理'
+copylc.category.最小表示法: '最小表示法'
+copylc.category.组合数学: '組合數學'
+copylc.category.鸽笼: '鴿籠原理'
+copylc.category.生成函数: '生成函數'
+copylc.category.容斥原理: '容斥原理'
+copylc.category.康托展开: '康托展開'
+copylc.category.Catalan数列: 'Catalan數列'
+copylc.category.Stirling数: 'Stirling數'
+copylc.category.差分: '差分'
+copylc.category.Polya定理: 'Polya定理'
+copylc.category.线性代数: '線性代數'
+copylc.category.矩阵乘法: '矩陣乘法'
+copylc.category.高斯消元: '高斯消去'
+copylc.category.线性规划: '線性規劃'
+copylc.category.高精度: '高精度'
+copylc.category.FFT: 'FFT'
+copylc.category.递推: '遞推'
+copylc.category.概率论: '機率論'
+copylc.category.随机化: '隨機化'
+copylc.category.NPC: 'NP完全'
+copylc.category.其他: '其他'
+copylc.category.二分查找: '二分搜尋'
+copylc.category.三分查找: '三分搜尋'
+copylc.category.双指针扫描: '雙指標掃描'
+copylc.category.分治: '分治'
+copylc.category.分块: '分塊'
+copylc.category.RMQ: 'RMQ'
+copylc.category.快速幂: '快速冪'
+copylc.category.数学: '數學'
+copylc.category.排序: '排序'
+copylc.category.构造: '建構'
+copylc.category.打表: '預先計算'
+copylc.category.位运算: '位元運算'
+copylc.category.离散化: '離散化'
+copylc.category.莫队: '莫隊演算法'
+copylc.problemCover: 題目封面
+copylc.coverPreview: 列表背景預覽
+copylc.coverError: 無法讀取圖片或產生封面。
+Hint::icon::difficulty: >-
+  <table class="copylc-difficulty-rubric">
+  <thead><tr><th scope="col">等級</th><th scope="col">定位</th><th scope="col">知識範圍與典型演算法</th></tr></thead>
+  <tbody>
+  <tr><th scope="row"><span data-difficulty="1-2">1</span></th><td>入門</td><td>輸入輸出、順序/分支/迴圈、基本運算、固定輸出、簡單公式與一維模擬</td></tr>
+  <tr><th scope="row"><span data-difficulty="1-2">2</span></th><td>普及−</td><td>陣列走訪、字串基本處理、排序、枚舉、簡單遞迴關係、簡單函式與結構</td></tr>
+  <tr><th scope="row"><span data-difficulty="3-4">3</span></th><td>普及/提高−</td><td>二分搜尋/二分答案、前綴和/差分、堆疊/佇列、DFS/BFS、並查集、質數篩、gcd、高精度、線性 DP 與背包入門</td></tr>
+  <tr><th scope="row"><span data-difficulty="3-4">4</span></th><td>普及+/提高</td><td>最短路徑、最小生成樹、拓撲排序、樹的基本走訪、區間/樹形 DP 入門、快速冪與同餘、組合數學基礎</td></tr>
+  <tr><th scope="row"><span data-difficulty="5">5</span></th><td>提高+/省選−</td><td>線段樹/樹狀陣列、單調佇列/堆疊最佳化、KMP/字串雜湊、LCA 與樹上倍增、強連通/割點、二分圖匹配、狀態壓縮 DP、數位 DP、矩陣快速冪</td></tr>
+  <tr><th scope="row"><span data-difficulty="6-8">6</span></th><td>省選/NOI−</td><td>平衡樹、重鏈剖分、AC 自動機、後綴陣列、網路流/費用流、點分治、CDQ 分治、莫比烏斯反演、持久化資料結構</td></tr>
+  <tr><th scope="row"><span data-difficulty="6-8">7</span></th><td>NOI</td><td>LCT、後綴自動機、生成函數/多項式、FWT、計算幾何（凸包/半平面交）、動態 DP</td></tr>
+  <tr><th scope="row"><span data-difficulty="6-8">8</span></th><td>NOI+/CTSC</td><td>綜合多項式演算法、BM、最小樹形圖、一般圖匹配、高等計算幾何、複雜綜合</td></tr>
+  <tr><th scope="row"><span data-difficulty="9">9</span></th><td>集訓隊/IOI</td><td>多類進階演算法綜合、極難構造或證明、互動/通訊題</td></tr>
+  <tr><th scope="row"><span data-difficulty="10">10</span></th><td>科研</td><td>開放性難題、科研級演算法</td></tr>
+  </tbody></table>
+  0 表示未評定，本題庫的固定輸出題也歸為 0。
+  <span class="copylc-difficulty-legend" role="list">
+  <span role="listitem" data-difficulty="0">＜1</span>
+  <span role="listitem" data-difficulty="1-2">1~2</span>
+  <span role="listitem" data-difficulty="3-4">3~4</span>
+  <span role="listitem" data-difficulty="5">5</span>
+  <span role="listitem" data-difficulty="6-8">6~8</span>
+  <span role="listitem" data-difficulty="9">9</span>
+  <span role="listitem" data-difficulty="10">10</span>
+  <span role="listitem" data-difficulty="11+">＞10</span>
+  </span>
+copylc.libraryTools: 輔助
+copylc.libraryHistory: 繼續練習
+copylc.libraryUnresolved: 上次未攻克
+copylc.libraryLatest: 上次做的
+copylc.libraryHistoryEmpty: 暫無符合條件的題目。
+copylc.libraryHistoryScope: 僅統計一般練習提交；未攻克題目排除目前已通過的題目。
+copylc.libraryHistoryLogin: 登入後查看上次練習的題目。
+copylc.libraryHistoryScript: 請啟用 JavaScript 查看練習記錄。
+setting_markdown: Markdown 編輯器
+setting_highlight: 程式碼醒目提示
+Rounded Corners: 圓角
+Skip Animation: 跳過動畫
+Enable Time Ago: 顯示相對時間
+Font Family: 正文字型
+Code Font Family: 程式碼字型
+Preferred Editor Type: 偏好的編輯器類型
+Show Invisible Characters: 顯示不可見字元
+Auto Format Code: 自動格式化程式碼
+Split View: 分割預覽
+Monaco Editor: Monaco 編輯器
+preference.codeLang: 預設程式碼語言
+codeLang: 預設程式碼語言
+Theme: 主題
+Light: 淺色
+Dark: 深色
+Timezone: 時區
+copylc.editorTransparentBackground: 編輯器背景透明
+copylc.editorFullscreen: 全螢幕
+copylc.editorRestore: 還原視窗
+copylc.editorCloseSettings: 返回程式碼編輯器
+copylc.editorTerminal: 模擬終端機
+copylc.submissionOutcome: '評測結果：{0}'
+copylc.bubbles: 氣泡
+copylc.ripples: 漣漪
+copylc.waves: 波浪
+copylc.waveDescription: 光波掠過點陣，營造柔和的流動效果。遵循系統的減少動態效果設定。
+copylc.waveMultiplierHelp: 速度越高，波浪出現越頻繁；密度越高，圓點越細密。點陣移動和波浪擴散的速度保持不變。
+copylc.rippleDescription: 層層圓形漣漪緩緩擴散、消隱。遵循系統的減少動態效果設定。
+copylc.rippleSizeHelp: 調整漣漪的起始大小。數值越大，擴散涵蓋的範圍越廣。
+copylc.imageBackground: 自訂圖片背景
+copylc.enableImageBackground: 使用圖片背景
+copylc.imageDescription: 使用自己的圖片裝點頁面，支援 SVG。圖片僅儲存在此瀏覽器，不會上傳。啟用後取代動態背景，長圖隨頁面捲動；遵循系統的減少動態效果設定。
+copylc.imageChoose: 選擇背景圖片
+copylc.imageNoSelection: 尚未選擇圖片
+copylc.imageRemove: 移除背景圖片
+copylc.imageLoading: 正在設定背景…
+copylc.imageInvalid: 無法開啟此圖片，請嘗試其他圖片或 SVG 檔案。
+copylc.imageUnavailable: 背景圖片無法使用，請重新選擇圖片。
+copylc.imageUnsaved: 無法儲存背景，重新整理後可能需要重新設定。
+copylc.dynamicBackground: 動態背景
+copylc.enableDynamicBackground: 啟用動態背景
+copylc.backgroundTheme: 背景主題
+copylc.bubbleDescription: 輕盈氣泡緩緩上浮，為頁面增添動感。設定自動儲存在此瀏覽器，並遵循系統的減少動態效果設定。
+copylc.bubbleColors: 顏色與調色盤
+copylc.bubbleFollowTheme: 跟隨目前主題色
+copylc.bubbleColor: '顏色 {0}'
+copylc.bubbleAddColor: 新增顏色
+copylc.bubbleRemoveColor: 移除
+copylc.bubbleRemoveColorLabel: '移除顏色 {0}'
+copylc.bubbleMinDiameter: 最小直徑
+copylc.bubbleMaxDiameter: 最大直徑
+copylc.bubbleSpeed: 動畫速度
+copylc.bubbleSizeHelp: 調整氣泡的整體大小。100%為預設大小。
+copylc.backgroundSize: 大小
+copylc.backgroundEffectiveSize: '{0}%（實際 {1}%）'
+copylc.bubbleReset: 重設動態背景
+copylc.explore: 探索
+copylc.documents: 文件
+copylc.allProblems: 全部題目
+copylc.community: 社群
+copylc.learn: 累積下一次突破
+copylc.learnDescription: 探索題庫，訓練技能，與社群一起學習。
+copylc.new15: 本月新題
+copylc.calendar: 練習日曆
+copylc.calendarNote: 醒目標示代表今天，不代表已完成練習。
+copylc.skip: 跳至正文
+copylc.sort: 題目排序
+copylc.workspace: 工作區
+copylc.loadingEditor: 正在載入編輯器…
+copylc.saved: 已儲存至本機
+copylc.unsaved: 本機儲存空間無法使用
+copylc.runFirst: 執行程式碼後，結果將顯示在這裡。
+copylc.editorFallback: 編輯器暫時無法使用，可以繼續使用文字編輯框。
+copylc.contact: 聯絡方式
+copylc.activityNote: 下方活躍度圖表顯示最近一年的每日提交紀錄。
+copylc.activityTitle: 提交活躍度
+copylc.activitySummary: '{0}次提交 · {1}個活躍日 · 最長連續{2}天'
+copylc.activityDay: '{0}：{1}次提交'
+copylc.activityLess: 少
+copylc.activityMore: 多
+copylc.activityProblems: '{0}的題目'
+copylc.activityLoading: 正在載入題目…
+copylc.activityProblemScope: 同一題合併顯示；僅列出目前有權開啟的題目。
+copylc.activityEmpty: 當天沒有目前可檢視的題目。
+copylc.activityLoadError: 無法載入題目，請確認登入狀態及檢視權限後重試。
+copylc.activityRetry: 重試
+copylc.activityClose: 關閉
+copylc.activityLoadMore: 載入更多
+copylc.activityUnavailable: 暫無可用的每日提交統計，或你沒有檢視權限。
+copylc.activityKeyboard: 懸停、點選或聚焦方格以檢視每日提交；方向鍵切換日期，Home和End跳至首日和末日。
+copylc.activityScope: 統計目前網域內有權檢視的全部提交，包含未通過及重複提交，不含自測和資料產生；日期採用所示時區。
+copylc.running: 正在等待評測…
+copylc.connectionClosed: 即時更新無法使用，請開啟評測紀錄檢視狀態。
+copylc.connectionError: 無法讀取評測更新，請開啟評測紀錄檢視詳情。
+copylc.noLanguages: 目前沒有可用的提交語言。
+copylc.selectLanguage: 選擇語言
+copylc.month: 月份
+copylc.day: 日期
+copylc.today: 今天
+copylc.acceptance: 通過率
+copylc.noSubmission: 暫無提交。
+copylc.problemList: 題目列表
+copylc.width: 題目敘述寬度
+copylc.switchToLight: 切換主題
+copylc.switchToDark: 切換主題
+copylc.expandNavigation: 展開導覽列
+copylc.collapseNavigation: 收起導覽列
+copylc.moveNavigation: 移動導覽列
+copylc.moveNavigationHelp: 拖曳至視窗邊緣；方向鍵直接停靠，點選或按Enter選擇位置，Escape取消拖曳。
+copylc.navigationPosition: 導覽列位置
+copylc.dockTop: 停靠至上方
+copylc.dockLeft: 停靠至左側
+copylc.dockBottom: 停靠至下方
+copylc.dockRight: 停靠至右側
+copylc.copyHitokoto: 複製一言
+copylc.copied: 已複製
+copylc.copyUnavailable: 一言內容尚未載入
+copylc.copyFailed: 複製失敗，請手動選取文字。
+copylc.profileLoginRequired: 登入後可檢視詳細資料。
+copylc.swapPanes: 交換題目與程式碼位置
+copylc.swapPanesHelp: 拖曳手柄至另一張卡片以交換位置，或點選、按Enter交換；Escape取消拖曳。
+copylc.resizePanes: 調整題目與程式碼區域比例
+copylc.pretestSample: 範例 {0}
+copylc.pretestManual: 手動輸入
+copylc.pretestGroups: 自測分組
+copylc.pretestCompleted: 執行完成（未驗證答案）
+copylc.pretestNoCheck: 自測僅執行程式，不驗證答案。
+copylc.pretestNoSamples: 未找到完整配對的題目範例。請在自測左側填寫輸入，再次執行；實際輸出顯示在右側。
+copylc.pretestInputPlaceholder: 輸入自訂測試範例
+copylc.pretestOutput: 實際輸出（含標準錯誤）
+copylc.pretestUsage: '執行時間：{0} · 記憶體：{1}'
+copylc.pretestUnavailable: 未提供
+copylc.lightTheme: 淺色
+copylc.darkTheme: 深色
+copylc.codeTemplate: 程式碼範本
+copylc.editorTheme: 編輯器主題
+copylc.themeLoading: 正在載入編輯器主題…
+copylc.themeLoadError: 無法載入編輯器主題，請重新選擇或點選「套用」重試。
+copylc.applySettings: 套用
+copylc.settingsError: 無法儲存編輯器設定，請重試。
+copylc.fontSize: 字級
+copylc.tabSize: 縮排寬度
+copylc.componentAppearance: 頁面元件
+copylc.dynamicNavigation: 動態導覽列
+copylc.navigationStyle: 導覽列樣式
+copylc.navigationOpacity: 動態導覽列不透明度
+copylc.navigationOpacityHelp: 調整動態導覽列的背景濃度。數值越低，背景越通透，圖示和文字保持清晰。
+copylc.rectangularNavigation: 矩形
+copylc.dynamicNavigationOption: 動態
+copylc.dynamicNavigationHelp: 選擇經典矩形或通透的動態樣式。動態樣式以圖示呈現，懸停或鍵盤聚焦時顯示名稱；兩種樣式均可拖曳至視窗邊緣。
+copylc.componentBackgroundOpacity: 元件背景不透明度
+copylc.componentBackgroundOpacityHelp: 調整元件和透明編輯器的背景。磨砂在 50% 達到最強。底色在 10% 後緩慢加深，隨後加快，在 100% 完全不透明。
+copylc.bubbleDensity: 產生密度
+copylc.backgroundMultiplierHelp: 速度控制動畫快慢，密度控制新圓出現的頻率。數值越大，背景越活躍；1×為預設設定。
+copylc.libraryView: 題目排列
+copylc.libraryDetailed: 詳細
+copylc.libraryCards: 卡片
+copylc.libraryPreview: 詳細資訊預覽
+copylc.libraryNoScore: 暫無成績
+copylc.libraryJudgePoints: 評測點
+copylc.libraryNoJudgePoints: 暫無逐點評測結果
+copylc.libraryJudgePointsError: 評測點載入失敗
+copylc.pageTransition: 頁面切換動畫
+copylc.pageTransitionHelp: 從點擊位置展開圓形轉場。關閉後使用淡入淡出。

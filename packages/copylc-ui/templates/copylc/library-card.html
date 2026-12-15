@@ -1,0 +1,25 @@
+<div class="copylc-library-card">
+  <div class="copylc-card-header">
+  <div class="copylc-card-identity">
+    <a class="copylc-card-id" href="{{ url('problem_detail', pid=pdoc.pid|default(pdoc.docId)) }}">{% if pdoc.pid and pdoc.pid.includes('-') %}{{ pdoc.pid.split('-').join('#') }}{% else %}{{ pdoc.pid|default(pdoc.docId) }}{% endif %}</a>
+  </div>
+  <span class="copylc-card-difficulty copylc-difficulty-value" data-difficulty="{% if not difficulty or difficulty < 1 %}0{% elif difficulty <= 2 %}1-2{% elif difficulty <= 4 %}3-4{% elif difficulty <= 5 %}5{% elif difficulty <= 8 %}6-8{% elif difficulty <= 9 %}9{% elif difficulty <= 10 %}10{% else %}11+{% endif %}" aria-label="{{ _('Difficulty') }}: {{ difficulty or 0 }}">{{ difficulty or 0 }}</span>
+  </div>
+  <a class="copylc-card-title" href="{{ url('problem_detail', pid=pdoc.pid|default(pdoc.docId)) }}" title="{{ pdoc.title }}">{{ pdoc.title }}</a>
+  <div class="copylc-card-statistics">
+  {% set hasScore = handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) and bestRecord._id and typeof(bestRecord.score) == 'number' %}
+    <button type="button" class="copylc-card-score {{ model.builtin.STATUS_CODES[bestRecord.status] if hasScore else 'copylc-muted' }}" data-copylc-card-preview
+      {% if hasScore %}
+      data-record-url="{{ url('record_detail', rid=bestRecord._id, domainId=bestRecord.domainId) if pdoc.domainId != handler.args.domainId else url('record_detail', rid=bestRecord._id) }}"
+      {% endif %}
+      aria-haspopup="dialog" aria-controls="copylc-library-preview" aria-label="{{ _('copylc.libraryPreview') }}: {{ pdoc.title }} — {{ bestRecord.score if hasScore else _('copylc.libraryNoScore') }}">
+      {% if hasScore %}
+      <span class="icon record-status--icon {{ model.builtin.STATUS_CODES[bestRecord.status] }}" aria-hidden="true"></span>
+      {% endif %}
+      <span>{{ bestRecord.score if hasScore else '—' }}</span>
+    </button>
+  <span class="copylc-card-acceptance" data-submissions="{{ pdoc.nSubmit }}" data-accepted="{{ pdoc.nAccept }}"
+    title="{{ _('AC') }}: {{ pdoc.nAccept }} / {{ _('Tried') }}: {{ pdoc.nSubmit }}">{{ ((pdoc.nAccept / pdoc.nSubmit) * 100)|round(1) if pdoc.nSubmit else 0 }}%</span>
+  </div>
+  <div class="copylc-card-tags">{% if pdoc.hidden %}<span class="text-orange">({{ _('Hidden') }})</span>{% endif %}{{ problem.render_problem_tags(pdoc) }}</div>
+</div>

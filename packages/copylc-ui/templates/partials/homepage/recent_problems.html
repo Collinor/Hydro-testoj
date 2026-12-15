@@ -1,0 +1,17 @@
+{% set pdocs = payload[0] %}
+{% set psdict = payload[1] %}
+{% if pdocs.length %}
+  <div class="section side copylc-new15-panel" data-copylc-new15>
+    <div class="section__header">
+      <h1 class="section__title">{{ _('copylc.new15') }}</h1>
+    </div>
+    <div class="section__body typo no-media col--problem-name">
+      {%- for pdoc in pdocs -%}
+        <p>
+          {{ problem.render_problem_title(pdoc, show_tags=false, show_invisible_flag=false, show_pid=false) }}
+          <span class="copylc-new15-difficulty">{{ pdoc.difficulty or lib.difficulty(pdoc.nSubmit, pdoc.nAccept) or 5 }}</span>
+        </p>
+      {%- endfor -%}
+    </div>
+  </div>
+{% endif %}

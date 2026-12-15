@@ -1,36 +1,50 @@
 {% import "components/record.html" as record with context %}
 {% import "components/problem.html" as problem with context %}
+{% import "copylc/search-field.html" as search_field with context %}
 {% extends "layout/basic.html" %}
 {% block content %}
   <div class="row copylc-library">
-    {% include "copylc/rail.html" %}
+    <div class="copylc-library__toolbar nojs--hide">
+      <button type="button" class="copylc-button" data-copylc-library-open="categories" aria-haspopup="dialog" aria-controls="copylc-library-dialog">{{ _('Categories') }}</button>
+      <button type="button" class="copylc-button" data-copylc-library-open="tools" aria-haspopup="dialog" aria-controls="copylc-library-dialog">{{ _('copylc.libraryTools') }}</button>
+    </div>
+    <aside class="copylc-library__categories" aria-label="{{ _('Categories') }}" data-copylc-library-panel="categories" data-copylc-motion-layout="pending">
+      <div class="copylc-library__sticky">
+        <div class="section side">
+          <div class="section__header"><h2 class="section__title">{{ _('Categories') }}</h2></div>
+          <div class="section__body">{% include "copylc/library-categories.html" %}</div>
+        </div>
+      </div>
+    </aside>
     <div class="medium-9 columns copylc-library__main">
-      <div class="copylc-feature-strip">{% include "copylc/features.html" %}</div>
-      <div class="copylc-topic-strip">{% include "copylc/topics.html" %}</div>
-      <div class="section display-mode">
+      <div class="copylc-feature-strip" data-copylc-motion-layout="pending">{% include "copylc/features.html" %}</div>
+      <div class="copylc-library-content display-mode" data-copylc-motion-layout="pending">
+        <div class="section">
         <div class="section__body no-padding">
           <form method="get" id="searchForm" action="{{ url('problem_main') }}">
             <div class="search">
-              <input name="q" type="search" aria-label="{{ _('Search') }}" value="{{ qs }}" placeholder="{{ _('Search') }}">
+              {{ search_field.render(qs, library=true) }}
               {% include "partials/problem_stat.html" %}
-              <select aria-label="{{ _('copylc.sort') }}" name="sort" class="search-sort">
+              <select aria-label="{{ _('copylc.sort') }}" name="sort" class="search-sort copylc-library-select">
                 {%- for sortType in ["default", "recent"] -%}
                   <option value="{{ sortType }}" {{ "selected" if sort == sortType else "" }}>{{ _('sort::' + sortType) }}</option>
                 {%- endfor -%}
               </select>
-              <button type="submit" aria-label="{{ _('Search') }}">
-                <span class="icon icon-search"></span>
-              </button>
+              <select class="search-sort nojs--hide copylc-library-select" data-copylc-library-view aria-label="{{ _('copylc.libraryView') }}">
+                <option value="detailed">{{ _('copylc.libraryDetailed') }}</option>
+                <option value="cards">{{ _('copylc.libraryCards') }}</option>
+              </select>
             </div>
           </form>
         </div>
-        <div class="section__body no-padding">
-          {% include "partials/problem_list.html" %}
         </div>
+        {% include "partials/problem_list.html" %}
       </div>
     </div>
-    <aside class="medium-3 columns copylc-library__aside">
+    <aside class="medium-3 columns copylc-library__aside" aria-label="{{ _('copylc.libraryTools') }}" data-copylc-library-panel="tools" data-copylc-motion-layout="pending">
+      <div class="copylc-library__sticky">
       {% include "copylc/calendar.html" %}
+      {% include "copylc/library-history.html" %}
       {% if handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
         <div class="section side nojs--hide">
           <ol class="menu">
@@ -88,17 +102,46 @@
           </div>
         </div>
       {% endif %}
-      <div class="section side">
-        <div class="section__header edit-mode-hide">
-          <h1 class="section__title">{{ _('Categories') }}</h1>
-        </div>
-        <div class="section__body">
-          {% include "partials/category.html" %}
-        </div>
+      <div class="section side" data-copylc-library-lucky>
         <div class="section__body edit-mode-hide">
           {% include "partials/problem_lucky.html" %}
         </div>
       </div>
+      </div>
     </aside>
   </div>
+  <dialog id="copylc-library-dialog" class="copylc-library-dialog" aria-labelledby="copylc-library-dialog-title">
+    <header>
+      <h2 id="copylc-library-dialog-title"></h2>
+      <button type="button" class="copylc-button" data-copylc-library-close>{{ _('copylc.activityClose') }}</button>
+    </header>
+    <div class="copylc-library-dialog__body"></div>
+  </dialog>
+  <dialog id="copylc-difficulty-dialog" aria-label="{{ _('Difficulty') }}">
+    <div class="dialog__content">{{ _('Hint::icon::difficulty')|safe }}
+      <form method="dialog"><button type="submit" class="button" autofocus>{{ _('Close') }}</button></form>
+    </div>
+  </dialog>
+  <dialog id="copylc-library-preview" class="copylc-library-preview" data-copylc-library-preview aria-label="{{ _('copylc.libraryPreview') }}">
+    <div class="copylc-library-preview__body"></div>
+    <template>
+      <div class="copylc-preview-heading">
+        <p class="copylc-preview-author" data-copylc-preview-field="author"></p>
+      </div>
+      <div class="copylc-preview-results">
+        <div class="copylc-preview-score">
+          <p role="status" data-copylc-preview-points-status
+            data-empty="{{ _('copylc.libraryNoJudgePoints') }}" data-error="{{ _('copylc.libraryJudgePointsError') }}">{{ _('Loading...') }}</p>
+          <ol class="copylc-preview-points" aria-label="{{ _('copylc.libraryJudgePoints') }}" hidden></ol>
+        </div>
+        <dl class="copylc-preview-facts">
+          <dt>{{ _('copylc.acceptance') }}</dt><dd data-copylc-preview-field="acceptance"></dd>
+          <dt>{{ _('Tried') }}</dt><dd data-copylc-preview-field="nSubmit">—</dd>
+          <dt>{{ _('Accepted') }}</dt><dd data-copylc-preview-field="nAccept">—</dd>
+          <dt>{{ _('Time') }}</dt><dd data-copylc-preview-field="time">—</dd>
+          <dt>{{ _('Memory') }}</dt><dd data-copylc-preview-field="memory">—</dd>
+        </dl>
+      </div>
+    </template>
+  </dialog>
 {% endblock %}

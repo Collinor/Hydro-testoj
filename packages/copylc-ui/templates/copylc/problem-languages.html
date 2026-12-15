@@ -1,0 +1,13 @@
+{% if langs|length > 1 %}
+<div class="section__tab-container copylc-problem-languages">
+  <div class="section__tab-header-wrapper">
+    <div class="section__tab-header flex-row" role="tablist">
+      {% for k in langs %}
+      <a class="section__tab-header-item {{ 'tab--active' if preferredLang == k }}" data-lang="{{ k }}" href="./{{pdoc.pid|default(pdoc.docId)}}?lang={{k}}" lang="{{ k }}" role="tab" aria-selected="{{ 'true' if preferredLang == k else 'false' }}" tabindex="{{ '0' if preferredLang == k else '-1' }}">
+        {{ handler.ctx.i18n.get('__langname', k) or _('Unknown language') }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}

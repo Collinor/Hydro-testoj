@@ -1,9 +1,244 @@
 copylc.practice: Practice & improve
+copylc.category.动态规划: 'Dynamic programming'
+copylc.category.LCS: 'LCS'
+copylc.category.LIS: 'LIS'
+copylc.category.背包: 'Knapsack'
+copylc.category.单调性DP: 'Monotone DP'
+copylc.category.环形DP: 'Circular DP'
+copylc.category.树形DP: 'Tree DP'
+copylc.category.状态压缩DP: 'Bitmask DP'
+copylc.category.搜索: 'Search'
+copylc.category.枚举: 'Enumeration'
+copylc.category.搜索与剪枝: 'Search and pruning'
+copylc.category.启发式搜索: 'Heuristic search'
+copylc.category.DLX: 'DLX'
+copylc.category.双向搜索: 'Bidirectional search'
+copylc.category.折半搜索: 'Meet in the middle'
+copylc.category.记忆化搜索: 'Memoized search'
+copylc.category.模拟退火: 'Simulated annealing'
+copylc.category.计算几何: 'Computational geometry'
+copylc.category.半平面交: 'Half-plane intersection'
+copylc.category.凸包: 'Convex hull'
+copylc.category.几何图形的交与并: 'Geometric intersection and union'
+copylc.category.旋转卡壳: 'Rotating calipers'
+copylc.category.点定位: 'Point location'
+copylc.category.坐标变换: 'Coordinate transformations'
+copylc.category.离散化与扫描: 'Compression and sweep line'
+copylc.category.反演: 'Inversion'
+copylc.category.Voronoi图: 'Voronoi diagram'
+copylc.category.平面图的对偶图: 'Planar dual graphs'
+copylc.category.三角剖分: 'Triangulation'
+copylc.category.梯形剖分: 'Trapezoidal decomposition'
+copylc.category.几何知识: 'Geometry fundamentals'
+copylc.category.贪心: 'Greedy'
+copylc.category.树结构: 'Trees'
+copylc.category.最近公共祖先: 'Lowest common ancestor'
+copylc.category.生成树: 'Spanning trees'
+copylc.category.次小生成树: 'Second-best spanning tree'
+copylc.category.DFS序列: 'DFS order'
+copylc.category.树上倍增: 'Binary lifting'
+copylc.category.树的分治: 'Tree divide and conquer'
+copylc.category.树链剖分: 'Heavy-light decomposition'
+copylc.category.Link-Cut-Tree: 'Link-Cut Tree'
+copylc.category.图结构: 'Graphs'
+copylc.category.Floyd: 'Floyd'
+copylc.category.Dijkstra: 'Dijkstra'
+copylc.category.SPFA: 'SPFA'
+copylc.category.负权边: 'Negative edge weights'
+copylc.category.平面图: 'Planar graphs'
+copylc.category.二分图: 'Bipartite graphs'
+copylc.category.二分图匹配: 'Bipartite matching'
+copylc.category.最短路: 'Shortest paths'
+copylc.category.差分约束: 'Difference constraints'
+copylc.category.拓扑排序: 'Topological sorting'
+copylc.category.网络流: 'Network flow'
+copylc.category.强连通分量: 'Strongly connected components'
+copylc.category.割点割边: 'Articulation points and bridges'
+copylc.category.欧拉回路: 'Eulerian circuits'
+copylc.category.2-SAT: '2-SAT'
+copylc.category.数论: 'Number theory'
+copylc.category.素数判定: 'Primality testing'
+copylc.category.欧几里得算法: 'Euclidean algorithm'
+copylc.category.不定方程: 'Diophantine equations'
+copylc.category.数位统计: 'Digit counting'
+copylc.category.解线性同余方程: 'Linear congruences'
+copylc.category.baby-step-giant-step: 'Baby-step giant-step'
+copylc.category.Pell方程: 'Pell equations'
+copylc.category.大整数质因数分解: 'Large integer factorization'
+copylc.category.勾股方程: 'Pythagorean equations'
+copylc.category.积性函数: 'Multiplicative functions'
+copylc.category.Fibonacci数列: 'Fibonacci sequence'
+copylc.category.模拟: 'Simulation'
+copylc.category.数据结构: 'Data structures'
+copylc.category.栈: 'Stack'
+copylc.category.队列: 'Queue'
+copylc.category.链表: 'Linked list'
+copylc.category.单调队列: 'Monotonic queue'
+copylc.category.并查集: 'Disjoint set union'
+copylc.category.堆: 'Heap'
+copylc.category.平衡树: 'Balanced trees'
+copylc.category.线段树: 'Segment tree'
+copylc.category.树状数组: 'Fenwick tree'
+copylc.category.树套树: 'Nested trees'
+copylc.category.四分树: 'Quadtree'
+copylc.category.划分树: 'Partition tree'
+copylc.category.归并树: 'Merge sort tree'
+copylc.category.替罪羊树: 'Scapegoat tree'
+copylc.category.左偏树: 'Leftist tree'
+copylc.category.k-d树: 'k-d tree'
+copylc.category.块状链表: 'Unrolled linked list'
+copylc.category.Hashing: 'Hashing'
+copylc.category.函数式编程: 'Functional programming'
+copylc.category.博弈论: 'Game theory'
+copylc.category.巴什博弈: 'Bash game'
+copylc.category.尼姆博弈: 'Nim'
+copylc.category.威佐夫博弈: 'Wythoff game'
+copylc.category.斐波那契博弈: 'Fibonacci game'
+copylc.category.SG定理: 'Sprague-Grundy theorem'
+copylc.category.字符串: 'Strings'
+copylc.category.KMP: 'KMP'
+copylc.category.后缀数据结构: 'Suffix data structures'
+copylc.category.Trie树: 'Trie'
+copylc.category.AC自动机: 'Aho-Corasick automaton'
+copylc.category.Manacher: 'Manacher'
+copylc.category.表达式处理: 'Expression processing'
+copylc.category.最小表示法: 'Minimal representation'
+copylc.category.组合数学: 'Combinatorics'
+copylc.category.鸽笼: 'Pigeonhole principle'
+copylc.category.生成函数: 'Generating functions'
+copylc.category.容斥原理: 'Inclusion-exclusion'
+copylc.category.康托展开: 'Cantor expansion'
+copylc.category.Catalan数列: 'Catalan numbers'
+copylc.category.Stirling数: 'Stirling numbers'
+copylc.category.差分: 'Finite differences'
+copylc.category.Polya定理: 'Polya enumeration theorem'
+copylc.category.线性代数: 'Linear algebra'
+copylc.category.矩阵乘法: 'Matrix multiplication'
+copylc.category.高斯消元: 'Gaussian elimination'
+copylc.category.线性规划: 'Linear programming'
+copylc.category.高精度: 'Arbitrary precision'
+copylc.category.FFT: 'FFT'
+copylc.category.递推: 'Recurrence'
+copylc.category.概率论: 'Probability'
+copylc.category.随机化: 'Randomized algorithms'
+copylc.category.NPC: 'NP-complete'
+copylc.category.其他: 'Other'
+copylc.category.二分查找: 'Binary search'
+copylc.category.三分查找: 'Ternary search'
+copylc.category.双指针扫描: 'Two pointers'
+copylc.category.分治: 'Divide and conquer'
+copylc.category.分块: 'Block decomposition'
+copylc.category.RMQ: 'RMQ'
+copylc.category.快速幂: 'Fast exponentiation'
+copylc.category.数学: 'Mathematics'
+copylc.category.排序: 'Sorting'
+copylc.category.构造: 'Constructive algorithms'
+copylc.category.打表: 'Precomputation'
+copylc.category.位运算: 'Bitwise operations'
+copylc.category.离散化: 'Coordinate compression'
+copylc.category.莫队: 'Mo''s algorithm'
+copylc.problemCover: Problem cover
+copylc.coverPreview: List background preview
+copylc.coverError: Could not read or prepare the cover image.
+Hint::icon::difficulty: >-
+  <table class="copylc-difficulty-rubric">
+  <thead><tr><th scope="col">Level</th><th scope="col">Tier</th><th scope="col">Knowledge and typical algorithms</th></tr></thead>
+  <tbody>
+  <tr><th scope="row"><span data-difficulty="1-2">1</span></th><td>Introductory</td><td>Input/output, sequences, branches, loops, arithmetic, fixed output, simple formulas and one-dimensional simulation</td></tr>
+  <tr><th scope="row"><span data-difficulty="1-2">2</span></th><td>Basic−</td><td>Array traversal, basic strings, sorting, enumeration, simple recurrences, functions and structures</td></tr>
+  <tr><th scope="row"><span data-difficulty="3-4">3</span></th><td>Basic/Intermediate−</td><td>Binary search, prefix sums/differences, stacks/queues, DFS/BFS, disjoint sets, sieves, GCD, big integers, linear DP and introductory knapsack</td></tr>
+  <tr><th scope="row"><span data-difficulty="3-4">4</span></th><td>Basic+/Intermediate</td><td>Shortest paths, minimum spanning trees, topological sort, tree traversal, introductory interval/tree DP, fast exponentiation, congruences and basic combinatorics</td></tr>
+  <tr><th scope="row"><span data-difficulty="5">5</span></th><td>Intermediate+/Provincial selection−</td><td>Segment/Fenwick trees, monotonic optimization, KMP/string hashing, LCA/binary lifting, SCC/articulation points, bipartite matching, bitmask/digit DP and matrix exponentiation</td></tr>
+  <tr><th scope="row"><span data-difficulty="6-8">6</span></th><td>Provincial selection/NOI−</td><td>Balanced trees, heavy-light decomposition, Aho–Corasick, suffix arrays, network/min-cost flow, centroid decomposition, CDQ, Möbius inversion and persistent structures</td></tr>
+  <tr><th scope="row"><span data-difficulty="6-8">7</span></th><td>NOI</td><td>Link-cut trees, suffix automata, generating functions/polynomials, FWT, convex hull/half-plane intersection and dynamic DP</td></tr>
+  <tr><th scope="row"><span data-difficulty="6-8">8</span></th><td>NOI+/CTSC</td><td>Advanced polynomials, Berlekamp–Massey, minimum arborescences, general graph matching, advanced geometry and combinations of techniques</td></tr>
+  <tr><th scope="row"><span data-difficulty="9">9</span></th><td>National training team/IOI</td><td>Combined advanced algorithms, very difficult construction or proof, interactive/communication problems</td></tr>
+  <tr><th scope="row"><span data-difficulty="10">10</span></th><td>Research</td><td>Open problems and research-level algorithms</td></tr>
+  </tbody></table>
+  Level 0 means unrated and also covers fixed-output problems in this library.
+  <span class="copylc-difficulty-legend" role="list">
+  <span role="listitem" data-difficulty="0">＜1</span>
+  <span role="listitem" data-difficulty="1-2">1~2</span>
+  <span role="listitem" data-difficulty="3-4">3~4</span>
+  <span role="listitem" data-difficulty="5">5</span>
+  <span role="listitem" data-difficulty="6-8">6~8</span>
+  <span role="listitem" data-difficulty="9">9</span>
+  <span role="listitem" data-difficulty="10">10</span>
+  <span role="listitem" data-difficulty="11+">＞10</span>
+  </span>
+copylc.libraryTools: Tools
+copylc.libraryHistory: Continue practicing
+copylc.libraryUnresolved: Last unsolved problem
+copylc.libraryLatest: Last attempted problem
+copylc.libraryHistoryEmpty: No matching problems yet.
+copylc.libraryHistoryScope: Practice submissions only. Unsolved problems exclude those already accepted.
+copylc.libraryHistoryLogin: Sign in to see your recent practice.
+copylc.libraryHistoryScript: Enable JavaScript to view your practice history.
+setting_markdown: Markdown editor
+setting_highlight: Code highlighting
+Rounded Corners: Rounded corners
+Skip Animation: Skip animations
+Enable Time Ago: Show relative times
+Font Family: Text font
+Code Font Family: Code font
+Preferred Editor Type: Preferred editor type
+Show Invisible Characters: Show invisible characters
+Auto Format Code: Automatically format code
+Split View: Split view
+Monaco Editor: Monaco editor
+preference.codeLang: Default code language
+codeLang: Default code language
+Theme: Color theme
+Light: Light mode
+Dark: Dark mode
+Timezone: Time zone
+copylc.editorTransparentBackground: Transparent editor background
+copylc.editorFullscreen: Full screen
+copylc.editorRestore: Restore window
+copylc.editorCloseSettings: Return to code editor
+copylc.editorTerminal: Terminal
+copylc.submissionOutcome: 'Judge result: {0}'
+copylc.bubbles: Bubbles
+copylc.ripples: Ripples
+copylc.waves: Waves
+copylc.waveDescription: Waves of light sweep across a field of dots for a gentle flowing effect. Respects your system's reduced motion setting.
+copylc.waveMultiplierHelp: Increase speed for more frequent waves, or density for a finer dot pattern. Grid movement and wave expansion stay at the same speed.
+copylc.rippleDescription: Soft circular ripples slowly expand and fade away. Respects your system's reduced motion setting.
+copylc.rippleSizeHelp: Adjust the starting size of ripples. Larger ripples spread across a wider area.
+copylc.imageBackground: Custom image background
+copylc.enableImageBackground: Use image background
+copylc.imageDescription: Personalize your page with an image, including SVG. It stays in this browser and is never uploaded. Replaces the dynamic background when enabled. Tall images scroll with the page, respecting your system's reduced motion setting.
+copylc.imageChoose: Choose background image
+copylc.imageNoSelection: No image selected
+copylc.imageRemove: Remove background image
+copylc.imageLoading: Setting background…
+copylc.imageInvalid: Unable to open this image. Try another image or SVG file.
+copylc.imageUnavailable: Your background image is unavailable. Please choose it again.
+copylc.imageUnsaved: Your background could not be saved. You may need to set it again after refreshing.
+copylc.dynamicBackground: Dynamic background
+copylc.enableDynamicBackground: Enable dynamic background
+copylc.backgroundTheme: Background theme
+copylc.bubbleDescription: Gently rising bubbles bring a little movement to your page. Settings save automatically in this browser and respect your system's reduced motion setting.
+copylc.bubbleColors: Colors and palette
+copylc.bubbleFollowTheme: Follow the current theme color
+copylc.bubbleColor: 'Color {0}'
+copylc.bubbleAddColor: Add color
+copylc.bubbleRemoveColor: Remove
+copylc.bubbleRemoveColorLabel: 'Remove color {0}'
+copylc.bubbleMinDiameter: Minimum diameter
+copylc.bubbleMaxDiameter: Maximum diameter
+copylc.bubbleSpeed: Animation speed
+copylc.bubbleSizeHelp: Adjust the overall size of bubbles. 100% is the default.
+copylc.backgroundSize: Size
+copylc.backgroundEffectiveSize: '{0}% (effective {1}%)'
+copylc.bubbleReset: Reset dynamic background
 copylc.explore: Explore
+copylc.documents: Documents
 copylc.allProblems: All problems
 copylc.community: Community
 copylc.learn: Build your next breakthrough
 copylc.learnDescription: Explore problems, train your skills, and learn with the community.
+copylc.new15: This Month's New Problems
 copylc.calendar: Practice calendar
 copylc.calendarNote: Today is highlighted. This calendar does not indicate completed practice.
 copylc.skip: Skip to content
@@ -15,7 +250,23 @@ copylc.unsaved: Local storage unavailable
 copylc.runFirst: Run your code to see the result here.
 copylc.editorFallback: Editor unavailable. You can continue in the text editor.
 copylc.contact: Contact
-copylc.activityNote: Available activities are listed below. Daily submission history is not provided by this page.
+copylc.activityNote: The activity chart below shows daily submissions over the past year.
+copylc.activityTitle: Submission activity
+copylc.activitySummary: '{0} submissions · {1} active days · longest streak {2} days'
+copylc.activityDay: '{0}: {1} submissions'
+copylc.activityLess: Less
+copylc.activityMore: More
+copylc.activityProblems: 'Problems on {0}'
+copylc.activityLoading: Loading problems…
+copylc.activityProblemScope: Each problem is listed once. Only problems you can currently open are shown.
+copylc.activityEmpty: No currently accessible problems on this day.
+copylc.activityLoadError: Could not load problems. Check your sign-in status and permissions, then retry.
+copylc.activityRetry: Retry
+copylc.activityClose: Close
+copylc.activityLoadMore: Load more
+copylc.activityUnavailable: Daily submission statistics are unavailable or you do not have permission to view them.
+copylc.activityKeyboard: Hover, tap or focus a square for daily submissions. Use arrow keys to change dates, Home for the first day and End for the last.
+copylc.activityScope: All visible submissions in this domain, including failed and repeated submissions. Self-tests and data generation are excluded. Dates use the displayed timezone.
 copylc.running: Waiting for judge…
 copylc.connectionClosed: Live updates are unavailable. Open the record to see its status.
 copylc.connectionError: Could not read the judge update. Open the record for details.
@@ -28,3 +279,64 @@ copylc.acceptance: Acceptance
 copylc.noSubmission: No submission yet.
 copylc.problemList: Problem list
 copylc.width: Description width
+copylc.switchToLight: Switch theme
+copylc.switchToDark: Switch theme
+copylc.expandNavigation: Expand navigation
+copylc.collapseNavigation: Collapse navigation
+copylc.moveNavigation: Move navigation
+copylc.moveNavigationHelp: Drag to a window edge. Arrow keys dock directly; click or press Enter to choose an edge. Escape cancels dragging.
+copylc.navigationPosition: Navigation position
+copylc.dockTop: Dock to top
+copylc.dockLeft: Dock to left
+copylc.dockBottom: Dock to bottom
+copylc.dockRight: Dock to right
+copylc.copyHitokoto: Copy hitokoto
+copylc.copied: Copied
+copylc.copyUnavailable: The hitokoto is still loading
+copylc.copyFailed: Copy failed. Please select the text manually.
+copylc.profileLoginRequired: Log in to view the full profile.
+copylc.swapPanes: Swap problem and code positions
+copylc.swapPanesHelp: Drag this handle onto the other card, or click or press Enter to swap. Escape cancels dragging.
+copylc.resizePanes: Resize problem and code panes
+copylc.pretestSample: Sample {0}
+copylc.pretestManual: Manual input
+copylc.pretestGroups: Pretest groups
+copylc.pretestCompleted: Run completed (answer not checked)
+copylc.pretestNoCheck: Pretest runs the program without checking the answer.
+copylc.pretestNoSamples: No complete sample pairs were found. Enter input on the left and run again. Actual output appears on the right.
+copylc.pretestInputPlaceholder: Enter custom test input
+copylc.pretestOutput: Actual output (including stderr)
+copylc.pretestUsage: 'Execution time: {0} · Memory: {1}'
+copylc.pretestUnavailable: Not provided
+copylc.lightTheme: Light
+copylc.darkTheme: Dark
+copylc.codeTemplate: Code template
+copylc.editorTheme: Editor theme
+copylc.themeLoading: Loading editor theme…
+copylc.themeLoadError: Could not load the editor theme. Select it again or click Apply to retry.
+copylc.applySettings: Apply
+copylc.settingsError: Could not save editor settings. Please retry.
+copylc.fontSize: Font size
+copylc.tabSize: Tab size
+copylc.componentAppearance: Page components
+copylc.dynamicNavigation: Dynamic navigation
+copylc.navigationStyle: Navigation style
+copylc.navigationOpacity: Dynamic navigation opacity
+copylc.navigationOpacityHelp: Adjust the background strength of the dynamic navigation bar. Lower values reveal more of the page behind it while keeping icons and text clear.
+copylc.rectangularNavigation: Rectangular
+copylc.dynamicNavigationOption: Dynamic
+copylc.dynamicNavigationHelp: Choose a classic rectangular bar or a translucent dynamic style. The dynamic style shows icon labels on hover or keyboard focus. Both styles can be dragged to a window edge.
+copylc.componentBackgroundOpacity: Component background opacity
+copylc.componentBackgroundOpacityHelp: Adjust the background of components and the editor in transparent mode. Frost reaches full strength at 50%. The tint starts building slowly above 10%, then builds faster until it becomes opaque at 100%.
+copylc.bubbleDensity: Generation density
+copylc.backgroundMultiplierHelp: Speed adjusts the pace of the animation; density adjusts how often new circles appear. Higher values create a livelier background. 1× is the default.
+copylc.libraryView: Problem layout
+copylc.libraryDetailed: Detailed
+copylc.libraryCards: Cards
+copylc.libraryPreview: Details preview
+copylc.libraryNoScore: No score yet
+copylc.libraryJudgePoints: Test cases
+copylc.libraryNoJudgePoints: No per-case results
+copylc.libraryJudgePointsError: Could not load test cases
+copylc.pageTransition: Page transition animation
+copylc.pageTransitionHelp: Use a circular transition that expands from the point you click. Turn it off to use fades.

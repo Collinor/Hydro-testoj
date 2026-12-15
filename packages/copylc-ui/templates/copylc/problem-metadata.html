@@ -1,0 +1,24 @@
+{% import "components/user.html" as user with context %}
+<aside class="section side copylc-problem-metadata" aria-label="{{ _('Information') }}">
+  {% if not tdoc %}
+    <div class="copylc-problem-metadata__group" data-copylc-problem-stats>
+      <a class="problem__tag-item interactive" href="{{ url('record_main', query={pid:pdoc.docId}) }}">{{ _('Tried') }}: {{ pdoc.nSubmit }}</a>
+      <a class="problem__tag-item interactive" href="{{ url('record_main', query={pid:pdoc.docId, status:1}) }}">{{ _('Accepted') }}: {{ pdoc.nAccept }}</a>
+    </div>
+    <div class="copylc-problem-metadata__group" data-copylc-problem-info>
+      <span class="problem__tag-item">{{ _('ID') }}: {{ pdoc.docId }}</span>
+      <span class="problem__tag-item">{{ _('Difficulty') }}: <span class="copylc-difficulty-value">{{ pdoc.difficulty or 0 }}</span></span>
+      <span class="problem__tag-item">{{ _('Uploaded By') }}: {{ user.render_inline(udoc, badge=false) }}</span>
+    </div>
+  {% endif %}
+  <details class="copylc-problem-metadata__group" data-copylc-problem-tags>
+    <summary>{{ _('Tags') }}</summary>
+    <div class="copylc-problem-metadata__tags">
+      {% for tag in pdoc.tag %}
+        <span class="problem__tag-item">{{ tag }}</span>
+      {% else %}
+        <span class="copylc-muted">{{ _('(None)') }}</span>
+      {% endfor %}
+    </div>
+  </details>
+</aside>

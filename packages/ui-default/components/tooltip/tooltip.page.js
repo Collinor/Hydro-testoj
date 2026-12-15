@@ -13,6 +13,7 @@ function getClosestTooltipElement(element) {
 }
 
 const tooltipPage = new AutoloadPage('tooltipPage', () => {
+  if (document.documentElement.classList.contains('copylc-ui')) return;
   $(document).on('mouseover', (e) => {
     const element = getClosestTooltipElement(e.target);
     if (!element) return;

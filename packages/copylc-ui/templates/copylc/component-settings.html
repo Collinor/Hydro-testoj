@@ -1,0 +1,26 @@
+<section class="section copylc-component-settings nojs--hide" data-copylc-component-settings aria-labelledby="copylc-component-title">
+  <div class="section__header"><h2 class="section__title" id="copylc-component-title">{{ _('copylc.componentAppearance') }}</h2></div>
+  <div class="section__body">
+    <fieldset class="copylc-navigation-preference" aria-describedby="copylc-dynamic-navigation-help">
+      <legend>{{ _('copylc.navigationStyle') }}</legend>
+      <div class="copylc-navigation-setting">
+        <label><input type="radio" name="copylc-navigation-style" value="false" checked data-copylc-dynamic-navigation><span>{{ _('copylc.rectangularNavigation') }}</span></label>
+        <label><input type="radio" name="copylc-navigation-style" value="true" data-copylc-dynamic-navigation><span>{{ _('copylc.dynamicNavigationOption') }}</span></label>
+      </div>
+    </fieldset>
+    <p id="copylc-dynamic-navigation-help" class="copylc-muted">{{ _('copylc.dynamicNavigationHelp') }}</p>
+    <label>{{ _('copylc.navigationOpacity') }} <output data-copylc-navigation-opacity-output></output>
+      <input type="range" min="0" max="100" step="1" value="100" data-copylc-navigation-opacity aria-describedby="copylc-navigation-opacity-help">
+    </label>
+    <p id="copylc-navigation-opacity-help" class="copylc-muted">{{ _('copylc.navigationOpacityHelp') }}</p>
+    <label>{{ _('copylc.componentBackgroundOpacity') }} <output data-copylc-component-opacity-output></output>
+      <input type="range" min="0" max="100" step="0.1" value="70" data-copylc-component-opacity aria-describedby="copylc-component-opacity-help">
+    </label>
+    <p id="copylc-component-opacity-help" class="copylc-muted">{{ _('copylc.componentBackgroundOpacityHelp') }}</p>
+    <label class="copylc-page-transition-setting">
+      <input type="checkbox" role="switch" data-copylc-page-transition aria-describedby="copylc-page-transition-help">
+      {{ _('copylc.pageTransition') }}
+    </label>
+    <p id="copylc-page-transition-help" class="copylc-muted">{{ _('copylc.pageTransitionHelp') }}</p>
+  </div>
+</section>

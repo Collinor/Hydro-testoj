@@ -67,17 +67,21 @@ export default function ScratchpadContainer() {
   scratchpad ||= new ScratchpadService(store);
   const [, updateState] = React.useState<any>();
   const forceUpdate = React.useCallback(() => updateState({}), []);
-  React.useEffect(() => {
-    rerenderCallback = forceUpdate;
-  }, []);
   const dispatch = useDispatch();
   const ui = useSelector<any, any>((state) => state.ui, _.isEqual);
 
-  const handleChangeSize = _.debounce(() => {
+  const handleChangeSize = React.useMemo(() => _.debounce(() => {
     ctx.scratchpad.editor?.layout?.();
     $('#scratchpad').trigger('vjScratchpadRelayout');
     forceUpdate();
-  }, 500);
+  }, 500), [forceUpdate]);
+  React.useEffect(() => {
+    rerenderCallback = forceUpdate;
+    return () => {
+      rerenderCallback = null;
+      handleChangeSize.cancel();
+    };
+  }, [forceUpdate, handleChangeSize]);
   const switchToPage = (target) => {
     dispatch({
       type: 'SCRATCHPAD_SWITCH_TO_PAGE',

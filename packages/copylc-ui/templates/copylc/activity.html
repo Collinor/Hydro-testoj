@@ -1,0 +1,24 @@
+<section class="copylc-activity" data-copylc-activity aria-label="{{ _('copylc.activityTitle') }}">
+  <p data-copylc-activity-fallback>{{ _('copylc.activityUnavailable') }}</p>
+  <div data-copylc-activity-content hidden>
+    <p class="copylc-activity__summary" data-copylc-activity-summary></p>
+    <p class="copylc-muted" data-copylc-activity-range></p>
+    <span class="copylc-activity__measure" data-copylc-activity-measure aria-hidden="true"></span>
+    <div class="copylc-activity__chart" data-copylc-activity-chart role="group" aria-label="{{ _('copylc.activityKeyboard') }}"></div>
+    <div class="copylc-activity__legend" aria-hidden="true"><span>{{ _('copylc.activityLess') }}</span>{% for level in range(5) %}<span class="copylc-activity__day" data-level="{{ level }}"></span>{% endfor %}<span>{{ _('copylc.activityMore') }}</span></div>
+    <p class="copylc-activity__status" data-copylc-activity-status role="status" aria-live="polite">{{ _('copylc.activityKeyboard') }}</p>
+    <p class="copylc-muted">{{ _('copylc.activityScope') }}</p>
+  </div>
+  <dialog id="copylc-activity-dialog" class="copylc-activity-dialog" data-copylc-activity-dialog aria-labelledby="copylc-activity-dialog-title">
+    <header>
+      <h2 id="copylc-activity-dialog-title" data-copylc-activity-dialog-title></h2>
+      <button type="button" class="copylc-button" data-copylc-activity-close autofocus>{{ _('copylc.activityClose') }}</button>
+    </header>
+    <div class="copylc-activity-dialog__body" tabindex="0">
+      <p role="status" aria-live="polite" data-copylc-activity-dialog-status></p>
+      <ul data-copylc-activity-problems></ul>
+      <button type="button" class="copylc-button" data-copylc-activity-retry hidden>{{ _('copylc.activityRetry') }}</button>
+      <button type="button" class="copylc-button" data-copylc-activity-more hidden>{{ _('copylc.activityLoadMore') }}</button>
+    </div>
+  </dialog>
+</section>

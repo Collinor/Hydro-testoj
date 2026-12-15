@@ -1,0 +1,19 @@
+{% set categories = handler.ctx.setting.get('problem.categories')|parseYaml %}
+{% macro label(category) %}{% set key = 'copylc.category.' + category %}{% set translated = _(key) %}{{ _(category) if translated == key else translated }}{% endmacro %}
+<nav class="copylc-library-categories" aria-label="{{ _('Categories') }}" data-copylc-library-categories>
+  {% for category, sub_categories in categories %}
+    {% if sub_categories|length %}
+      <details>
+        <summary>{{ label(category) }}</summary>
+        <div class="copylc-library-category-bubble" popover="auto" aria-label="{{ label(category) }}">
+        <a href="{{ url('problem_main', query={q:'category:'+category}) }}" data-copylc-category="{{ category }}">{{ label(category) }}</a>
+        {% for sub_category in sub_categories %}
+          <a href="{{ url('problem_main', query={q:'category:'+sub_category}) }}" data-copylc-category="{{ sub_category }}">{{ label(sub_category) }}</a>
+        {% endfor %}
+        </div>
+      </details>
+    {% else %}
+      <a href="{{ url('problem_main', query={q:'category:'+category}) }}" data-copylc-category="{{ category }}">{{ label(category) }}</a>
+    {% endif %}
+  {% endfor %}
+</nav>

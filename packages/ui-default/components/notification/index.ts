@@ -1,5 +1,5 @@
 import { MantineProvider } from '@mantine/core';
-import { Notifications, notifications } from '@mantine/notifications';
+import { Notifications, notifications, type NotificationData } from '@mantine/notifications';
 import $ from 'jquery';
 import React from 'react';
 import { theme } from 'vj/components/mantine.page';
@@ -7,7 +7,7 @@ import { tpl, zIndexManager } from 'vj/utils/base';
 
 document.body.append(tpl(
   React.createElement(MantineProvider, { theme },
-    React.createElement(Notifications, { position: 'bottom-left', zIndex: 99999 }),
+    React.createElement(Notifications, { position: 'bottom-left', zIndex: 99999, className: 'hydro-notifications' }),
   ), true),
 );
 
@@ -61,6 +61,17 @@ export default class Notification {
   hide() {
     this.$n.addClass('hide');
     setTimeout(() => this.$n.remove(), 200);
+  }
+
+  static toast({ icon, ...options }: Omit<NotificationData, 'icon'> & { icon: string }) {
+    return notifications.show({
+      ...options,
+      icon: React.createElement('i', { className: `icon icon-${icon}`, 'aria-hidden': true }),
+    });
+  }
+
+  static dismissToast(id: string) {
+    notifications.hide(id);
   }
 
   static success(message: string, duration?: number) {

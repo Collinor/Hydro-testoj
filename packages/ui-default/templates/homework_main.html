@@ -15,7 +15,12 @@
             </select>
           </span>
           <form method="get" class="filter-form" name="filter-form">
+            {% if templateExists("copylc/search-field.html") %}
+              {% import "copylc/search-field.html" as search_field with context %}
+              {{ search_field.render(q, label='Search homeworks...') }}
+            {% else %}
             <input type="text" class="inline compact textbox" name="q" value="{{ q }}" placeholder="{{ _('Search homeworks...') }}">
+            {% endif %}
             <select class="inline compact select" name="group">
               <option value=""{% if not group %} selected{% endif %}>{{ _('All') }}</option>
               {%- for g in groups -%}
@@ -25,9 +30,11 @@
                 <option disabled>{{ _('No group available') }}</option>
               {%- endif -%}
             </select>
+            {% if not templateExists("copylc/search-field.html") %}
             <button type="submit" class="compact button hasjs--hide">
               {{ _('Search') }}
             </button>
+            {% endif %}
           </form>
         {% if handler.user.hasPerm(perm.PERM_CREATE_HOMEWORK) %}
           <a class="compact button" href="{{ url('homework_create') }}">{{ _('Create Homework') }}</a>

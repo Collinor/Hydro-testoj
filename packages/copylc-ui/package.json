@@ -3,5 +3,48 @@
   "version": "0.1.0",
   "description": "Responsive LeetCode-inspired presentation for Hydro OJ",
   "license": "AGPL-3.0-or-later",
-  "main": "index.ts"
+  "main": "index.ts",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/loader.test.mjs tests/browser.mjs tests/assets.test.mjs tests/themes.test.mjs tests/component-settings.test.mjs tests/navigation.test.mjs tests/activity.test.mjs tests/choices.test.mjs tests/sidebar.test.mjs tests/profile.test.mjs tests/categories.test.mjs tests/pretest.test.mjs tests/bubbles.test.mjs tests/image-background.test.mjs tests/page-motion.test.mjs tests/pjax.test.mjs",
+    "test:live": "node tests/live.mjs",
+    "test:library": "node --test tests/library.test.mjs",
+    "test:library-cards": "node --test tests/library-cards.test.mjs",
+    "test:library-cards-live": "node --test tests/library-cards-live.mjs",
+    "test:library-live": "node --test tests/library-live.mjs",
+    "test:page-motion-live": "node --test tests/page-motion-live.mjs",
+    "test:reload-layout-live": "node --test tests/reload-layout-live.mjs",
+    "test:bubbles-live": "node --test tests/bubbles-live.mjs",
+    "test:image-background-live": "node --test tests/image-background-live.mjs",
+    "test:profile-live": "node --test tests/profile-live.mjs",
+    "test:activity-live": "node --test tests/activity-live.mjs",
+    "test:choices-live": "node --test tests/choices-live.mjs",
+    "test:sidebar-live": "node --test tests/sidebar-live.mjs",
+    "test:scratchpad-live": "node --test tests/scratchpad-live.mjs",
+    "test:editor-display-live": "node --test tests/editor-display-live.mjs",
+    "test:problem-layout-live": "node --test tests/problem-layout-live.mjs",
+    "test:pretest-live": "node --test tests/pretest-live.mjs",
+    "test:workbench-live": "node --test tests/workbench-live.mjs",
+    "test:navigation-live": "node tests/navigation-live.mjs"
+  },
+  "peerDependencies": {
+    "@hydrooj/ui-default": "workspace:*",
+    "hydrooj": "workspace:*"
+  },
+  "dependencies": {
+    "@hydrooj/common": "workspace:^",
+    "@hydrooj/utils": "workspace:^",
+    "esbuild": "0.25.2",
+    "html-to-text": "^10.0.1",
+    "jsesc": "^3.1.0",
+    "monaco-themes": "0.4.7",
+    "nunjucks": "^3.2.4"
+  },
+  "devDependencies": {
+    "js-yaml": "^5.4.2",
+    "monaco-editor": "0.57.0",
+    "playwright": "1.62.1",
+    "typescript": "6.0.3"
+  }
 }

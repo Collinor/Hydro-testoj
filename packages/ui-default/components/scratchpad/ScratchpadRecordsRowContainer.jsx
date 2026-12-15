@@ -30,7 +30,7 @@ const getRecordDetail = (data) => {
       [STATUS_CODES[data.status]]: count > 0,
     });
     return (
-      <span key={text} className={cn}>
+      <span key={text} className={cn} data-copylc-verdict={count > 0 ? status : undefined}>
         {text}: {count}
       </span>
     );
@@ -47,24 +47,30 @@ const mergeProps = (stateProps, dispatchProps, ownProps) => ({
 });
 
 export default connect(mapStateToProps, null, mergeProps)(class ScratchpadRecordsRowContainer extends React.PureComponent {
-  handleRowClick(ev, id) {
-    const url = substitute(
+  recordUrl(id) {
+    return substitute(
       decodeURIComponent(UiContext.getRecordDetailUrl),
       { rid: id },
     );
+  }
+
+  handleRowClick(ev, url) {
     emulateAnchorClick(ev, url, true);
   }
 
   render() {
     const { data } = this.props;
     const submitAt = mongoId(data._id).timestamp * 1000;
+    const url = this.recordUrl(data._id);
     // Is pretest
     return data.contest?.toString() === '000000000000000000000000' ? null : (
-      <tr onClick={(ev) => this.handleRowClick(ev, data._id)}>
+      <tr onClick={(ev) => this.handleRowClick(ev, url)}>
         <td className={`col--detail record-status--border ${STATUS_CODES[data.status]}`}>
           <span className={`icon record-status--icon ${STATUS_CODES[data.status]}`}></span>
           <span className="icol icol--pretest"></span>
-          {getRecordDetail(data)}
+          {document.documentElement.classList.contains('copylc-ui') ? (
+            <a href={url} target="_blank" rel="noopener" onClick={(event) => event.stopPropagation()}>{getRecordDetail(data)}</a>
+          ) : getRecordDetail(data)}
         </td>
         <td className="col--memory">
           {shouldShowDetail(data) ? `${Math.ceil(data.memory / 1000)} MB` : '-'}

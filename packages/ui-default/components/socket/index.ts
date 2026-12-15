@@ -25,7 +25,7 @@ export default class Sock {
       this.interval = setInterval(() => this.sock.send('ping'), 30000);
     };
     this.sock.onclose = ({ code, reason }) => {
-      console.warn('Connection closed, ', code, reason);
+      if (code !== 1000) console.warn('Connection closed, ', code, reason);
       if (code >= 4000) this.close();
       if (this.interval) clearInterval(this.interval);
       this.onclose?.(code, reason);

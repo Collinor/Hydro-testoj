@@ -1,0 +1,14 @@
+{% macro render(value='', label='Search', placeholder='Search', name='q', library=false, input_class='') %}
+<div class="copylc-search-field{% if library %} copylc-library-search-field{% endif %}">
+  <input type="search" name="{{ name }}" aria-label="{{ _(label) }}" value="{{ value }}" placeholder="{{ _(placeholder) }}"{% if input_class %} class="{{ input_class }}"{% endif %}>
+  {% if library %}
+    <div class="copylc-library-search-editor" data-remove-label="{{ _('Remove') }}" hidden>
+      <div class="copylc-library-query-tags" role="group" aria-label="{{ _('Categories') }}"></div>
+      <input type="search" aria-label="{{ _(label) }}" placeholder="{{ _(placeholder) }}" data-copylc-library-query>
+    </div>
+  {% endif %}
+  <button type="submit" aria-label="{{ _('Search') }}">
+    <span class="icon icon-search" aria-hidden="true"></span>
+  </button>
+</div>
+{% endmacro %}

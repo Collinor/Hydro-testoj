@@ -52,7 +52,7 @@
             #{{ subtaskId|int|default(1) }}
           </td>
           {% if rdoc.subtasks %}
-          <td class="col--status">
+          <td class="col--status" data-copylc-verdict="{{ rdoc.subtasks[subtaskId]['status'] }}">
             <span class="icon record-status--icon {{ model.builtin.STATUS_CODES[rdoc.subtasks[subtaskId]['status']] }}"></span>
             <span class="record-status--text {{ model.builtin.STATUS_CODES[rdoc.subtasks[subtaskId]['status']] }}">
               {{ model.builtin.STATUS_TEXTS[rdoc.subtasks[subtaskId]['status']] }}
@@ -65,7 +65,7 @@
         </tr>
         {% endif %}
         {%- for rcdoc in rcdocs|sort(false,false,'id') -%}
-          <tr class="{{ 'subtask-case' if rcdocs.length == 1 else 'case' }}">
+          <tr class="{{ 'subtask-case' if rcdocs.length == 1 else 'case' }}" data-copylc-verdict="{{ rcdoc.status }}">
             <td class="col--case record-status--border {{ model.builtin.STATUS_CODES[rcdoc['status']] }}">
               #{{ subtaskId|int|default(1) }}{% if rcdocs.length > 1 %}-{{ rcdoc.id|default(loop.index) }}{% endif %}
             </td>

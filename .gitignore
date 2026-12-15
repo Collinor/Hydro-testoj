@@ -67,3 +67,12 @@ __*
 
 packages/*/public/assets
 node_modules.*
+
+# Local instructions, verification reports and private data
+AGENTS.md
+/.codex-artifacts/
+/.codex/
+/.agents/
+/problem-library/
+/packages/copylc-ui/VALIDATION.md
+/packages/xcaoj-rp/VALIDATION.md

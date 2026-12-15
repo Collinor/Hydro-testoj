@@ -13,7 +13,12 @@
                 <option value="{{ group.uids.join(',') }}">{{ group.name }}</option>
               {% endfor %}
             </select>
-            <input name="uid" type="text" class="search__input textbox" placeholder="{{ _('Select User') }}">
+            {% if templateExists("copylc/search-field.html") %}
+              {% import "copylc/search-field.html" as search_field with context %}
+              {{ search_field.render(name='uid', label='Select User', placeholder='Select User', input_class='search__input') }}
+            {% else %}
+              <input name="uid" type="text" class="search__input textbox" placeholder="{{ _('Select User') }}">
+            {% endif %}
           </form>
         </li>
         <ul class="enroll_user_menu">

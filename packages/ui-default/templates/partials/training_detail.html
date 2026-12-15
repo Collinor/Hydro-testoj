@@ -127,7 +127,11 @@
                     </td>
                     <td class="col--tried">{{ pdoc.nSubmit }}</td>
                     <td class="col--ac">{{ pdoc.nAccept }}</td>
-                    <td class="col--difficulty">{{ pdoc['difficulty'] or lib.difficulty(pdoc.nSubmit, pdoc.nAccept) or _('(None)') }}</td>
+                    {% set difficulty = pdoc.difficulty %}
+                    {% if typeof(difficulty) != 'number' or not global.isFinite(difficulty) %}
+                      {% set difficulty = lib.difficulty(pdoc.nSubmit, pdoc.nAccept) %}
+                    {% endif %}
+                    <td class="col--difficulty">{{ difficulty if typeof(difficulty) == 'number' and global.isFinite(difficulty) else _('(None)') }}</td>
                   </tr>
                 {% else %}
                   {% set pdoc = {'_id': pid, 'hidden': true, 'title': '*'} %}

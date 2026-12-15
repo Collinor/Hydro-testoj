@@ -176,14 +176,27 @@ const page = new NamedPage(['problem_detail', 'contest_detail_problem', 'homewor
 
     // @ts-ignore
     window.store = store;
-    const sock = new WebSocket(UiContext.ws_prefix + UiContext.pretestConnUrl);
-    sock.onmessage = (message) => {
-      const msg = JSON.parse(message.data);
-      store.dispatch({
-        type: 'SCRATCHPAD_RECORDS_PUSH',
-        payload: msg,
+    if (UserContext._id) {
+      const connect = () => {
+        const socket = new WebSocket(UiContext.ws_prefix + UiContext.pretestConnUrl);
+        socket.onmessage = (_message, data) => {
+          store.dispatch({
+            type: 'SCRATCHPAD_RECORDS_PUSH',
+            payload: JSON.parse(data),
+          });
+        };
+        return socket;
+      };
+      let socket = connect();
+      window.addEventListener('pagehide', () => {
+        socket?.close();
+        socket = null;
       });
-    };
+      window.addEventListener('pageshow', (event) => {
+        if (!event.persisted || socket || document.documentElement.classList.contains('copylc-ui')) return;
+        socket = connect();
+      });
+    }
 
     renderReact = () => {
       const root = createRoot($('#scratchpad').get(0));

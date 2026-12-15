@@ -1,0 +1,40 @@
+{
+  "diameter": { "min": 0.041666666666666664, "max": 0.5, "step": 0.005 },
+  "size": { "min": 0.25, "max": 2, "step": 0.01, "default": 1 },
+  "bubbleMotion": {
+    "amplitudeRatio": { "min": 0.05, "max": 0.15 },
+    "diametersPerCycle": { "min": 2, "max": 3 },
+    "riseDiametersPerSecond": { "min": 0.125, "max": 0.5 }
+  },
+  "spawnMinYRatio": 0.5,
+  "ripple": {
+    "diameter": { "min": 0.0625, "max": 0.16666666666666666 },
+    "expansion": { "min": 4, "max": 8 }
+  },
+  "speed": { "min": 0.2, "max": 10, "step": 0.01, "default": 1 },
+  "density": { "min": 0.2, "max": 10, "step": 0.01, "default": 1 },
+  "multiplierSlider": { "min": 0, "midpoint": 80, "max": 160, "step": 1 },
+  "multiplierTicks": [0.2, 0.5, 1, 1.5, 2, 3, 5, 7.5, 10],
+  "transparency": { "min": 0.3, "max": 1 },
+  "lifetimeSeconds": { "min": 12, "max": 24 },
+  "fadeSeconds": { "min": 1.5, "max": 3 },
+  "initialDelaySeconds": 3,
+  "edgeProbability": 0.8,
+  "edgeBand": 0.18,
+  "radiusInset": 0,
+  "circlesPerSquare": 5,
+  "placement": { "shortSideCells": 12, "maxCells": 384, "pressure": 8, "exponent": 2 },
+  "rendering": { "maxPixels": 921600, "maxPixelRatio": 1, "framesPerSecond": 30 },
+  "syncIntervalMs": 100,
+  "wave": {
+    "diameterDivisor": 80, "spacingRatio": 3, "baseAlpha": 0.25, "peakAlpha": 0.75, "peakDiameterScale": 1.05,
+    "directionSeconds": 3, "turnSeconds": 2.4, "travelDivisor": 200,
+    "intervalSeconds": { "min": 4, "max": 5 }, "sweepSeconds": 4,
+    "centerDistance": { "min": 1.2, "max": 1.7 }, "bandRatio": 0.125,
+    "rotation": { "intervalSeconds": { "min": 5, "max": 10 }, "durationSeconds": { "min": 5, "max": 20 }, "maxDegrees": 15 }
+  },
+  "maxColors": 6,
+  "syncToleranceMs": 50,
+  "maxTrajectoryPoints": 16,
+  "sessionVersion": 7
+}

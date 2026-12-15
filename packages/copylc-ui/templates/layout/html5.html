@@ -5,8 +5,8 @@
 {% import "components/noscript_note.html" as noscript_note with context %}
 {% import "components/user.html" as user with context %}
 <!DOCTYPE html>
-{% set theme = 'dark' %}
-<html data-page="{{ page_name }}" data-layout="{{ layout_name }}" class="copylc-ui layout--{{ layout_name }} page--{{ page_name }} theme--{{ theme }} nojs" data-mantine-color-scheme="dark" lang="{{ _('__id') }}" data-app="Hydro">
+{% set theme = 'light' %}
+<html data-page="{{ page_name }}" data-layout="{{ layout_name }}" class="copylc-ui layout--{{ layout_name }} page--{{ page_name }} theme--{{ theme }} nojs" data-mantine-color-scheme="{{ theme }}" data-copylc-light-url="{{ url('set_theme', theme='light') }}" data-copylc-dark-url="{{ url('set_theme', theme='dark') }}" lang="{{ _('__id') }}" data-app="Hydro">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -19,7 +19,10 @@
   <link rel="icon" type="image/png" href="{{ UiContext.cdn_prefix }}favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/png" href="{{ UiContext.cdn_prefix }}favicon-16x16.png" sizes="16x16">
   {% if handler.context.request.url %}<link rel="canonical" href="{{ model.system.get('server.url') }}{{ handler.context.request.url.substring(1) }}">{% endif %}
-  <meta name="theme-color" content="#1a1a1a">
+  <meta name="theme-color">
+  <script data-copylc-theme-boot>
+    {{ copylcAssets.boot|safe }}
+  </script>
   {% block ogp_site %}
   <meta property="og:site_name" content="{{ (handler.domain|default({ui:[]})).ui.name|default(model.system.get('server.name')) }}" />
   <meta property="og:url" content="{{ model.system.get('server.url') }}{{ handler.request.path.slice(1) }}" />
@@ -45,7 +48,7 @@
   {% else %}
     <link rel="stylesheet" media="all" href="{{ UiContext.cdn_prefix }}theme-{{ global.Hydro.version['ui-default'] }}.css">
   {% endif %}
-  <link rel="stylesheet" href="/copylc-ui.css?version=0.1.0">
+  <link rel="stylesheet" href="{{ copylcAssets.styles }}">
   {% if not isIE(handler.request.headers['user-agent']) and not handler.session.legacy %}
     <script>
       var _htmlNode = document.documentElement;
@@ -58,19 +61,29 @@
   {% set UserContext = Object.create(UserContext) %}
 </head>
 <body>
+  <div data-copylc-page-curtain popover="manual" aria-hidden="true" inert></div>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+    <filter id="copylc-component-frost-edge" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feFlood flood-color="white" result="surface"/>
+      <feMorphology in="surface" operator="erode" radius="5" result="inset"/>
+      <feGaussianBlur in="inset" stdDeviation="3.5" result="feather"/>
+      <feComponentTransfer in="feather" result="edge">
+        <feFuncA type="linear" slope="1.19" intercept="-0.095"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="edge" operator="in"/>
+    </filter>
+  </svg>
   {% if not isIE(handler.request.headers['user-agent']) and not handler.session.legacy %}
-    <script type="text/javascript" src="{{ UiContext.cdn_prefix if UiContext.cdn_dynamic else '/' }}resource/{{ UiContext.constantVersion }}/entry.js"></script>
-    <script type="text/javascript" src="{{ UiContext.cdn_prefix }}resource/{{ global.Hydro.version['ui-default'] }}/lang-{{ _('__id') }}.js"></script>
-    <script type="text/javascript" src="{{ UiContext.cdn_prefix }}hydro-{{ global.Hydro.version['ui-default'] }}.js{% if process.env.DEV %}?version=dev{% endif %}"></script>
+    <script defer type="text/javascript" src="{{ UiContext.cdn_prefix if UiContext.cdn_dynamic else '/' }}resource/{{ UiContext.constantVersion }}/entry.js"></script>
+    <script defer src="{{ copylcAssets.script }}"></script>
+    <script defer type="text/javascript" src="{{ UiContext.cdn_prefix }}resource/{{ global.Hydro.version['ui-default'] }}/lang-{{ _('__id') }}.js?v={{ UiContext.constantVersion }}"></script>
+    <script defer type="text/javascript" src="{{ UiContext.cdn_prefix }}{{ copylcAssets.hydroScript }}"></script>
   {% endif %}
   {% block body %}{% endblock %}
+  {% if not isIE(handler.request.headers['user-agent']) and not handler.session.legacy %}
+    <script data-copylc-background-boot>{{ copylcAssets.backgroundBoot|safe }}</script>
+  {% endif %}
   {% block script %}{% endblock %}
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var styles = document.querySelector('link[href^="/copylc-ui.css"]');
-      document.head.appendChild(styles);
-    });
-  </script>
   {% if not isIE(handler.request.headers['user-agent']) and not handler.session.legacy %}
     <script>
       window.UiContextNew = '{{ UiContext|json|jsesc|safe }}';

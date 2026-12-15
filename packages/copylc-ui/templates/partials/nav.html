@@ -1,43 +1,97 @@
-<header class="copylc-header">
+{% macro nav_icon(name) %}
+{% set paths = {
+  homepage: 'M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9',
+  problem_main: 'm8 6-5 6 5 6m8-12 5 6-5 6M14 4l-4 16',
+  training_main: 'm3 8 9-5 9 5-9 5-9-5Zm3 2v7l6 4 6-4v-7M21 8v9',
+  contest_main: 'M8 3h8v6a4 4 0 0 1-8 0V3Zm0 2H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 1v5m-5 3h10m-8 0v-3h6v3',
+  homework_main: 'M8 4H5v17h14V4h-3M8 3h8v4H8V3Zm0 9h8m-8 4h5',
+  discussion_main: 'M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5',
+  record_main: 'M8 3H5v18h14V3h-3M8 3h8v4H8V3Zm0 9 2 2 5-4m-7 8h8',
+  ranking: 'M4 21v-7h4v7m2 0V8h4v13m2 0V3h4v18',
+  domain_dashboard: 'M3 3h7v7H3V3Zm11 0h7v7h-7V3ZM3 14h7v7H3v-7Zm11 0h7v7h-7v-7',
+  manage_dashboard: 'M4 7h16M4 17h16M8 4v6m8 4v6'
+} %}
+<svg class="copylc-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ paths[name] or 'M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6' }}"/></svg>
+{% endmacro %}
+<header class="copylc-header" data-copylc-navigation>
   <nav class="copylc-nav" aria-label="{{ _('Navigation') }}">
     <a class="copylc-brand" href="{{ url('homepage') }}" aria-label="{{ model.system.get('server.name') }}">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m21 4-12 12a6 6 0 0 0 0 8l4 4a6 6 0 0 0 8 0" fill="none" stroke="#ffa116" stroke-width="3.5" stroke-linecap="round"/><path d="m10 15 6-6 9 8M15 21h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      {% include "copylc/logo.html" %}
       <span>{{ UiContext.domain.name or model.system.get('server.name') }}</span>
     </a>
+    <div class="copylc-nav__items" id="copylc-navigation-items">
     <div class="copylc-nav__links">
       {% for item in overrideNav|default(ui.getNodes('Nav')) %}{% if item.checker(handler) %}
-      <a href="{{ url(item.name, item.args, query=item.args.query(handler) if typeof(item.args.query) == 'function' else item.args.query or {}) }}" {% if page_name.startsWith(item.args.prefix) %}aria-current="page"{% endif %}>{{ _(item.displayName or item.name) }}</a>
+      <a href="{{ url(item.name, item.args, query=item.args.query(handler) if typeof(item.args.query) == 'function' else item.args.query or {}) }}" aria-label="{{ _(item.displayName or item.name) }}" title="{{ _(item.displayName or item.name) }}" {% if item.name in ['homepage', 'problem_main', 'training_main', 'contest_main', 'homework_main', 'discussion_main', 'record_main', 'ranking'] %}data-copylc-nav-primary{% endif %} {% if page_name.startsWith(item.args.prefix) %}aria-current="page"{% endif %}>{{ nav_icon(item.name) }}<span class="copylc-nav__label">{{ _(item.displayName or item.name) }}</span></a>
       {% endif %}{% endfor %}
     </div>
     <div class="copylc-nav__account">
       {% if not handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
-        <a class="copylc-button" href="{{ url('user_login') }}" name="nav_login">{{ _('Login') }}</a>
-        {% if handler.user.hasPriv(PRIV.PRIV_REGISTER_USER) and model.system.get('server.login') %}<a class="copylc-button copylc-button--amber" href="{{ url('user_register') }}">{{ _('Sign Up') }}</a>{% endif %}
-        <details class="copylc-dropdown"><summary>{{ _('Language') }}</summary><div class="copylc-dropdown__menu">
+        <a class="copylc-button" href="{{ url('user_login') }}" name="nav_login" aria-label="{{ _('Login') }}" title="{{ _('Login') }}"><svg class="copylc-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3h7v18h-7M3 12h13m-5-5 5 5-5 5"/></svg><span class="copylc-nav__label">{{ _('Login') }}</span></a>
+        {% if handler.user.hasPriv(PRIV.PRIV_REGISTER_USER) and model.system.get('server.login') %}<a class="copylc-button copylc-button--amber" href="{{ url('user_register') }}" aria-label="{{ _('Sign Up') }}" title="{{ _('Sign Up') }}"><svg class="copylc-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M19 7v8m-4-4h8"/></svg><span class="copylc-nav__label">{{ _('Sign Up') }}</span></a>{% endif %}
+        <details class="copylc-dropdown"><summary aria-label="{{ _('Language') }}" title="{{ _('Language') }}"><svg class="copylc-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="copylc-nav__label">{{ _('Language') }}</span></summary><div class="copylc-dropdown__menu">
         {% for k, v in model.setting.SETTINGS_BY_KEY['viewLang'].range %}<a href="{{ url('switch_language', lang=k) }}">{{ v }}</a>{% endfor %}
         </div></details>
       {% else %}
-        <a class="copylc-icon-link" href="{{ url('home_messages') }}" aria-label="{{ _('home_messages') }}"><span class="icon icon-comment--multiple" aria-hidden="true"></span></a>
-        <details class="copylc-dropdown"><summary><img src="{{ avatarUrl(handler.user.avatar, 32) }}" width="30" height="30" alt=""><span>{{ handler.user.uname }}</span><span aria-hidden="true">⌄</span></summary>
-          <div class="copylc-dropdown__menu">
-            <a href="{{ url('user_detail', uid=handler.user._id) }}">{{ _('My Profile') }}</a>
-            <a href="{{ url('home_settings', category='account') }}">{{ _('home_account') }}</a>
-            <a href="{{ url('home_settings', category='preference') }}">{{ _('home_preference') }}</a>
-            <a href="{{ url('home_security') }}">{{ _('home_security') }}</a>
-            <a href="{{ url('home_domain') }}">{{ _('My Domains') }}</a>
-            {% if handler.user.hasPriv(PRIV.PRIV_CREATE_FILE) %}<a href="{{ url('home_files') }}">{{ _('My Files') }}</a>{% endif %}
-            {% for item in ui.getNodes('UserDropdown') %}{% if item.checker(handler) %}{% set args = (item.args(handler) if typeof(item.args)=='function' else item.args) or {} %}<a href="{{ url(item.name, args) }}">{{ _(args.displayName or item.name) }}</a>{% endif %}{% endfor %}
-            {% if handler.user.hasPriv(PRIV.PRIV_EDIT_SYSTEM) %}<a href="#" name="nav_switch_account">{{ _('Switch account') }}</a>{% endif %}
-            <a href="{{ url('user_logout') }}" name="nav_logout">{{ _('Logout') }}</a>
-          </div>
-        </details>
-        {% if model.system.get('ui-default.domainNavigation') %}
-        <details class="copylc-dropdown copylc-domain"><summary>{{ UiContext.domain.name }} <span aria-hidden="true">⌄</span></summary><div class="copylc-dropdown__menu">
+        {% if model.system.get('ui-default.domainNavigation') and handler.user.hasPriv(PRIV.PRIV_MOD_BADGE) %}
+        <details class="copylc-dropdown copylc-domain"><summary aria-label="{{ UiContext.domain.name }}" title="{{ UiContext.domain.name }}">{{ nav_icon('domain_dashboard') }}<span class="copylc-nav__label">{{ UiContext.domain.name }}</span></summary><div class="copylc-dropdown__menu">
           {% for ddoc in handler.user.domains %}<a href="{{ url('homepage', domainId=ddoc._id) }}">{{ ddoc.name }}</a>{% endfor %}
           <a href="{{ url('home_domain') }}">{{ _('Manage') }}</a>
         </div></details>
         {% endif %}
       {% endif %}
     </div>
+    </div>
+    <div class="copylc-nav__tools nojs--hide">
+      <div class="copylc-nav__utilities">
+        <button class="copylc-icon-link" type="button" data-copylc-search-slot aria-label="{{ _('Search') }}" title="{{ _('Search') }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span class="copylc-nav__label copylc-nav__utility-label">{{ _('Search') }}</span></button>
+        <button class="copylc-icon-link copylc-theme-toggle" type="button" data-copylc-theme-toggle aria-label="{{ _('copylc.switchToDark') }}" aria-pressed="{{ 'true' if handler.user.theme == 'dark' else 'false' }}" title="{{ _('copylc.switchToDark') }}">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><g class="copylc-theme-toggle__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="copylc-theme-toggle__moon" d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg>
+          <span class="copylc-nav__label copylc-nav__utility-label">{{ _('copylc.switchToDark') }}</span>
+        </button>
+        {% if handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+        <a class="copylc-icon-link" href="{{ url('home_messages') }}" aria-label="{{ _('home_messages') }}" title="{{ _('home_messages') }}"><span class="icon icon-comment--multiple" aria-hidden="true"></span><span class="copylc-nav__label copylc-nav__utility-label">{{ _('home_messages') }}</span></a>
+        {% endif %}
+      </div>
+      <div class="copylc-nav__dock">
+      {% if handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+      <details class="copylc-dropdown copylc-user-menu">
+        <summary class="copylc-user-card" aria-label="{{ handler.user.uname }}">
+          <img class="copylc-user-card__avatar" src="{{ avatarUrl(handler.user.avatar, 112) }}" width="52" height="52" alt="">
+          <span class="copylc-user-card__body">
+            <span class="copylc-user-card__name" title="{{ handler.user.uname }}">{{ handler.user.uname }}</span>
+            <span class="copylc-user-card__meta">
+              <span class="copylc-user-card__title" data-copylc-user-title></span>
+              <span class="copylc-user-card__rp"><span>RP</span> {{ (handler.user.rp or 0).toFixed(2) }}</span>
+            </span>
+          </span>
+        </summary>
+        <div class="copylc-dropdown__menu">
+          <a href="{{ url('user_detail', uid=handler.user._id) }}">{{ _('My Profile') }}</a>
+          <a href="{{ url('home_settings', category='domain') }}">@ {{ handler.domain.name }}</a>
+          <a href="{{ url('home_settings', category='account') }}">{{ _('home_account') }}</a>
+          <a href="{{ url('home_settings', category='preference') }}">{{ _('home_preference') }}</a>
+          <a href="{{ url('home_security') }}">{{ _('home_security') }}</a>
+          <a href="{{ url('home_domain') }}">{{ _('My Domains') }}</a>
+          {% if handler.user.hasPriv(PRIV.PRIV_CREATE_FILE) %}<a href="{{ url('home_files') }}">{{ _('My Files') }}</a>{% endif %}
+          {% for item in ui.getNodes('UserDropdown') %}{% if item.checker(handler) %}{% set args = (item.args(handler) if typeof(item.args)=='function' else item.args) or {} %}<a href="{{ url(item.name, args) }}">{{ _(args.displayName or item.name) }}</a>{% endif %}{% endfor %}
+          {% if handler.user.hasPriv(PRIV.PRIV_EDIT_SYSTEM) %}<a href="#" name="nav_switch_account">{{ _('Switch account') }}</a>{% endif %}
+          <a href="{{ url('user_logout') }}" name="nav_logout">{{ _('Logout') }}</a>
+        </div>
+      </details>
+      {% endif %}
+      <button class="copylc-nav__expand" type="button" data-copylc-nav-expand aria-controls="copylc-navigation-items" aria-expanded="false" aria-label="{{ _('copylc.expandNavigation') }}" title="{{ _('copylc.expandNavigation') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button class="copylc-nav__drag" type="button" data-copylc-nav-drag popovertarget="copylc-navigation-position" aria-describedby="copylc-navigation-help" aria-label="{{ _('copylc.moveNavigation') }}" title="{{ _('copylc.moveNavigation') }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="5" r="1.8"/><circle cx="16" cy="5" r="1.8"/><circle cx="8" cy="12" r="1.8"/><circle cx="16" cy="12" r="1.8"/><circle cx="8" cy="19" r="1.8"/><circle cx="16" cy="19" r="1.8"/></svg></button>
+      </div>
+    </div>
   </nav>
+  <span id="copylc-navigation-help" class="copylc-sr-only">{{ _('copylc.moveNavigationHelp') }}</span>
 </header>
+<div class="copylc-nav-position" id="copylc-navigation-position" popover aria-label="{{ _('copylc.navigationPosition') }}" role="group">
+  <button type="button" data-copylc-nav-edge="top">{{ _('copylc.dockTop') }}</button>
+  <button type="button" data-copylc-nav-edge="left">{{ _('copylc.dockLeft') }}</button>
+  <button type="button" data-copylc-nav-edge="bottom">{{ _('copylc.dockBottom') }}</button>
+  <button type="button" data-copylc-nav-edge="right">{{ _('copylc.dockRight') }}</button>
+</div>
+<div class="copylc-nav-preview" data-copylc-nav-preview hidden aria-hidden="true"></div>
+<span class="copylc-sr-only" data-copylc-nav-status role="status" aria-live="polite"></span>

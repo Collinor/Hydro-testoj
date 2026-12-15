@@ -1,0 +1,36 @@
+name: CopyLC compatibility
+
+on:
+  - push
+  - pull_request
+
+permissions:
+  contents: read
+
+env:
+  CI: true
+  YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
+
+jobs:
+  copylc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install workspace dependencies
+        run: |
+          corepack enable
+          yarn set version 4.18.1
+          yarn install
+      - name: Check upstream contracts and frontend types
+        run: |
+          yarn eslint packages/copylc-ui --max-warnings=0
+          yarn workspace @hydrooj/copylc-ui check
+      - name: Install browser
+        run: yarn workspace @hydrooj/copylc-ui playwright install --with-deps chromium
+      - name: Test templates, workbench and lifecycle
+        run: yarn workspace @hydrooj/copylc-ui test
+      - name: Build default UI assets used by CopyLC
+        run: yarn build:ui

@@ -13,9 +13,14 @@ interface ScratchpadOptions {
   commandDone?: () => void;
 }
 
+function monacoLanguage(lang: string) {
+  const language = window.LANGS[lang]?.monaco;
+  return language === 'bash' ? 'shell' : language;
+}
+
 export default connect((state: any) => ({
   value: state.editor.code,
-  language: window.LANGS[state.editor.lang]?.monaco,
+  language: monacoLanguage(state.editor.lang),
   settings: state.ui.settings.config,
   pendingCommand: state.ui.pendingCommand,
 }), (dispatch) => ({
@@ -41,7 +46,8 @@ export default connect((state: any) => ({
   async componentDidMount() {
     const value = this.props.value || '';
     const { language } = this.props;
-    const { monaco, registerAction, customOptions } = await load([language]);
+    const { monaco, registerAction, customOptions } = await load(language ? [language] : []);
+    if (!this.containerElement) return;
     const uri = monaco.Uri.parse(`hydro:${UiContext.pdoc.pid || UiContext.pdoc.docId}.${language}`);
     this.model = monaco.editor.getModel(uri) || monaco.editor.createModel(value, language, uri);
     if (this.containerElement) {
@@ -74,7 +80,8 @@ export default connect((state: any) => ({
     const {
       value, language,
     } = this.props;
-    const { monaco } = await load([language]);
+    const { monaco } = await load(language ? [language] : []);
+    if (!this.containerElement) return;
     const { editor, model } = this;
     const { LF } = monaco.editor.EndOfLinePreference;
     if (model && editor && this.props.value != null && this.props.value !== model.getValue(LF, false)) {
@@ -103,7 +110,7 @@ export default connect((state: any) => ({
     if (editor && this.props.settings) {
       editor.updateOptions(this.props.settings);
     }
-    if (this.props.pendingCommand) {
+    if (editor && this.props.pendingCommand) {
       editor.focus();
       editor.getAction(this.props.pendingCommand)?.run();
       this.props.commandDone();
@@ -111,6 +118,9 @@ export default connect((state: any) => ({
   }
 
   componentWillUnmount() {
+    this.containerElement = null;
+    if (ctx.scratchpad.editor === this.editor) ctx.scratchpad.editor = null;
+    if ((window as any).editor === this.editor) (window as any).editor = null;
     if (this.editor) this.editor.dispose();
     if (this.model) this.model.dispose();
     this.disposable.map((i) => i.dispose());

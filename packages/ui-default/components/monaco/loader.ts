@@ -79,7 +79,7 @@ export async function load(features = ['markdown']): Promise<{
     if (!loaders[feat]) {
       const items = await getFeatures(`monaco-${feat}`);
       if (!items.length) {
-        console.warn('Unknown monaco feature:', feat);
+        if (!res.default.languages.getLanguages().some(({ id }) => id === feat)) console.warn('Unknown monaco feature:', feat);
         continue;
       }
     }

@@ -103,7 +103,7 @@
           </tbody>
         </table>
         {% if handler.user.hasPriv(PRIV.PRIV_VIEW_JUDGE_STATISTICS) or filterTid or filterPid or filterUidOrName %}
-        <ul class="pager">
+        <ul class="pager" data-pagination>
           <li>
             <a class="pager__item next link" href="?page={{ page + 1 }}{{
               (('&tid=' + filterTid) if filterTid else '')

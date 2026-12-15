@@ -1,0 +1,5 @@
+{% if not tdoc and handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+<button type="button" class="copylc-button nojs--hide" name="problem-sidebar__copy">
+  <span class="icon icon-copy" aria-hidden="true"></span> {{ _('Copy') }}
+</button>
+{% endif %}

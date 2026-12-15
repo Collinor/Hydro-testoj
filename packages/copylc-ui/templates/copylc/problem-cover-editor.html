@@ -1,0 +1,22 @@
+<fieldset class="copylc-cover-editor" data-copylc-cover-editor data-cover-error="{{ _('copylc.coverError') }}">
+  <legend>{{ _('copylc.problemCover') }}</legend>
+  <label>{{ _('Upload') }} <input type="file" accept="image/png,image/jpeg,image/webp"></label>
+  <input type="hidden" name="copylcCover" value="">
+  <p role="alert"></p>
+  <div class="copylc-cover-samples" aria-label="{{ _('copylc.coverPreview') }}">
+    <div>
+      <strong>{{ _('copylc.libraryDetailed') }}</strong>
+      <div class="copylc-cover-sample-rows" data-copylc-cover-sample="detailed">
+        <b data-copylc-cover-id></b><span data-copylc-cover-title></span><b data-copylc-cover-level></b>
+      </div>
+    </div>
+    <div>
+      <strong>{{ _('copylc.libraryCards') }}</strong>
+      <div class="copylc-cover-sample-card" data-copylc-cover-sample="card">
+        <div class="copylc-card-header"><b data-copylc-cover-id></b><b data-copylc-cover-level></b></div>
+        <span data-copylc-cover-title></span>
+        <div class="copylc-card-statistics" aria-label="{{ _('Status') }}">—</div>
+      </div>
+    </div>
+  </div>
+</fieldset>

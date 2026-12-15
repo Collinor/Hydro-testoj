@@ -209,6 +209,11 @@ const config = react({
         'style/indent-binary-ops': ['warn', 2],
     },
 }, {
+    files: ['packages/copylc-ui/tests/**/*.mjs'],
+    rules: {
+        'no-await-in-loop': 'off',
+    },
+}, {
     files: ['**/*.yaml', '**/*.yml'],
     rules: {
         'yaml/plain-scalar': 'off',

@@ -1,6 +1,8 @@
+import HistoryIcon from '@vscode/codicons/src/icons/history.svg?react';
+import TerminalIcon from '@vscode/codicons/src/icons/terminal.svg?react';
 import _ from 'lodash';
-import PropTypes from 'prop-types';
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { connect } from 'react-redux';
 import Icon from 'vj/components/react/IconComponent';
 import { getAvailableLangs, i18n, request } from 'vj/utils';
@@ -35,7 +37,7 @@ const mapDispatchToProps = (dispatch) => ({
       payload: lang,
     });
   },
-  postPretest(props) {
+  postPretest(props, suppressAcknowledgement = false) {
     const req = request.post(UiContext.postSubmitUrl, {
       lang: props.editorLang,
       code: props.editorCode,
@@ -45,16 +47,23 @@ const mapDispatchToProps = (dispatch) => ({
     dispatch({
       type: 'SCRATCHPAD_POST_PRETEST',
       payload: req,
+      meta: { suppressAcknowledgement },
     });
   },
-  postSubmit(props) {
+  postSubmit(props, actions) {
     const req = request.post(UiContext.postSubmitUrl, {
       lang: props.editorLang,
       code: props.editorCode,
     });
+    if (actions) {
+      void req.then(({ rid }) => {
+        actions.dispatchEvent(new CustomEvent('copylc-submission-created', { detail: rid }));
+      }, () => {});
+    }
     dispatch({
       type: 'SCRATCHPAD_POST_SUBMIT',
       payload: req,
+      meta: { suppressAcknowledgement: !!actions },
     });
   },
   loadSubmissions() {
@@ -74,10 +83,6 @@ const availableLangs = getAvailableLangs(UiContext.pdoc.config.langs);
 const keys = Object.keys(availableLangs);
 
 export default connect(mapStateToProps, mapDispatchToProps)(class ScratchpadToolbarContainer extends React.PureComponent {
-  static contextTypes = {
-    store: PropTypes.object,
-  };
-
   constructor(props) {
     super(props);
     if (!availableLangs[this.props.editorLang]) {
@@ -106,6 +111,50 @@ export default connect(mapStateToProps, mapDispatchToProps)(class ScratchpadTool
       if (langInfo.validAs && !langInfo.hidden) canUsePretest = true;
     }
     if (langInfo?.pretest === false) canUsePretest = false;
+    const actions = document.querySelector('[data-copylc-editor-actions]');
+    const language = document.querySelector('[data-copylc-editor-language]');
+    if (actions && language) {
+      const action = (label, key, properties, icon) => (
+        <ToolbarButton
+          {...properties}
+          type="button"
+          tabIndex={properties.disabled ? -1 : 0}
+          aria-disabled={properties.disabled || undefined}
+          aria-label={label}
+          data-copylc-editor-hint={`${label} (${key})`}
+          data-global-hotkey={key.toLowerCase()}
+        >{icon}</ToolbarButton>
+      );
+      return (
+        <>
+          {createPortal(<>
+            {UiContext.canViewRecord && action(i18n('Records'), 'Alt+R', {
+              activated: this.props.recordsVisible,
+              'aria-pressed': this.props.recordsVisible,
+              onClick: () => this.props.togglePanel('records'),
+            }, <HistoryIcon aria-hidden="true" />)}
+            {canUsePretest && action(i18n('copylc.editorTerminal'), 'Alt+P', {
+              activated: this.props.pretestVisible,
+              'aria-pressed': this.props.pretestVisible,
+              onClick: () => this.props.togglePanel('pretest'),
+            }, <TerminalIcon aria-hidden="true" />)}
+            {canUsePretest && action(i18n('Run Pretest'), 'F9', {
+              disabled: this.props.isPosting || this.props.isRunning || !!this.props.pretestWaitSec,
+              className: 'scratchpad__toolbar__pretest',
+              onClick: () => this.props.postPretest(this.props, true),
+            }, <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4.5 2.75 13 8l-8.5 5.25Z" />
+            </svg>)}
+            {action(i18n('Submit'), 'F10', {
+              disabled: this.props.isPosting || !!this.props.submitWaitSec,
+              className: 'scratchpad__toolbar__submit',
+              onClick: () => this.props.postSubmit(this.props, actions),
+            }, <span className="icon icon-send" aria-hidden="true" />)}
+          </>, actions)}
+          {createPortal(this.renderLanguage(), language)}
+        </>
+      );
+    }
     return (
       <Toolbar>
         {canUsePretest && (
@@ -148,16 +197,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(class ScratchpadTool
           (Alt+Q)
         </ToolbarButton>
         <ToolbarItem>
-          <select
-            className="select"
-            disabled={this.props.isPosting}
-            value={this.props.editorLang}
-            onChange={(ev) => this.props.setEditorLanguage(ev.target.value)}
-          >
-            {_.map(availableLangs, (val, key) => (
-              <option value={key} key={key}>{val.display}</option>
-            ))}
-          </select>
+          {this.renderLanguage()}
         </ToolbarItem>
         <ToolbarSplit />
         {canUsePretest && (
@@ -185,6 +225,21 @@ export default connect(mapStateToProps, mapDispatchToProps)(class ScratchpadTool
           </ToolbarButton>
         )}
       </Toolbar>
+    );
+  }
+
+  renderLanguage() {
+    return (
+      <select
+        className="select"
+        disabled={this.props.isPosting}
+        value={this.props.editorLang}
+        onChange={(ev) => this.props.setEditorLanguage(ev.target.value)}
+      >
+        {_.map(availableLangs, (val, key) => (
+          <option value={key} key={key}>{val.display}</option>
+        ))}
+      </select>
     );
   }
 });

@@ -1,0 +1,4 @@
+{% import "copylc/search-field.html" as search_field with context %}
+<form method="get" action="{{ url('training_main') }}" class="copylc-training-search" role="search">
+  {{ search_field.render(q, label='Search training...') }}
+</form>

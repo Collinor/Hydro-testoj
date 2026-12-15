@@ -4,10 +4,15 @@
   </div>
   <form method="get" action="p">
     <div class="section__body">
+      {% if templateExists("copylc/search-field.html") %}
+        {% import "copylc/search-field.html" as search_field with context %}
+        {{ search_field.render() }}
+      {% else %}
       <label>
         <input name="q" type="text" class="textbox" value="" placeholder="1001">
       </label>
       <button type="submit" class="primary button">{{ _('Search') }}</button>
+      {% endif %}
     </div>
   </form>
 </div>

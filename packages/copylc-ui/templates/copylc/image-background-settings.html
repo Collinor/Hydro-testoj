@@ -1,0 +1,11 @@
+<section class="section copylc-image-settings nojs--hide" data-copylc-image-settings aria-labelledby="copylc-image-title">
+  <div class="section__header"><h2 class="section__title" id="copylc-image-title">{{ _('copylc.imageBackground') }}</h2></div>
+  <div class="section__body">
+    <label class="copylc-bubble-settings__toggle"><input type="checkbox" data-copylc-image-enabled> {{ _('copylc.enableImageBackground') }}</label>
+    <p class="copylc-muted" id="copylc-image-help">{{ _('copylc.imageDescription') }}</p>
+    <label>{{ _('copylc.imageChoose') }}<input type="file" accept="image/*,.svg" data-copylc-image-file aria-describedby="copylc-image-help"></label>
+    <p data-copylc-image-name>{{ _('copylc.imageNoSelection') }}</p>
+    <button type="button" class="copylc-button" data-copylc-image-remove>{{ _('copylc.imageRemove') }}</button>
+    <p class="copylc-muted" data-copylc-image-status role="status" aria-live="polite"></p>
+  </div>
+</section>

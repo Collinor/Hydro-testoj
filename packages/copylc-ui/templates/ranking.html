@@ -1,0 +1,44 @@
+{% extends "layout/basic.html" %}
+{% import "components/paginator.html" as paginator with context %}
+{% import "components/nothing.html" as nothing with context %}
+{% macro ranking_row(person, position) %}
+<tr>
+  <td class="col--rank">{{ position }}</td>
+  <td class="col--user">{{ user.render_inline(person) }}</td>
+  <td class="col--rp">{{ (person.rp or 0).toFixed(2) }}</td>
+  {% for key, def in model.rp %}{% if not def.hidden %}
+  <td class="col--detail rp-{{ key }}">{{ ((person.rpInfo or {})[key] or 0).toFixed(2) }}</td>
+  {% endif %}{% endfor %}
+  <td class="col--ac">{{ person.nAccept|default(0) }}</td>
+  <td class="col--bio">{{ person.bio|default('')|truncate(64, true)|markdownInline|safe }}</td>
+</tr>
+{% endmacro %}
+{% block content %}
+<div class="row"><div class="medium-12 columns"><div class="section"><div class="section__body no-padding">
+  <div data-fragment-id="ranking">
+    {% if not udocs.length %}
+    {{ nothing.render('Sorry, there are no users in this domain.') }}
+    {% else %}
+    <div class="copylc-ranking-scroll" role="region" tabindex="0" aria-label="{{ _('ranking') }}">
+    <table class="data-table">
+      <colgroup>
+        <col class="col--rank"><col class="col--user"><col class="col--rp">
+        {% for key, def in model.rp %}{% if not def.hidden %}<col class="col--detail rp-{{ key }}">{% endif %}{% endfor %}
+        <col class="col--ac"><col class="col--bio">
+      </colgroup>
+      <thead><tr>
+        <th class="col--rank">{{ _('Rank') }}</th><th class="col--user">{{ _('Username') }}</th><th class="col--rp">{{ _('RP') }}</th>
+        {% for key, def in model.rp %}{% if not def.hidden %}<th class="col--detail rp-{{ key }}">{{ _('rpDetailText_' + key) }}</th>{% endif %}{% endfor %}
+        <th class="col--ac">{{ _('Accept') }}</th><th class="col--bio">{{ _('Bio') }}</th>
+      </tr></thead>
+      <tbody>
+        {% if handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}{{ ranking_row(handler.user, handler.user.rank or '-') }}{% endif %}
+        {% for udoc in udocs %}{{ ranking_row(udoc, udoc.rank or (page - 1) * model.system.get('pagination.ranking') + loop.index) }}{% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {{ paginator.render(page, upcount) }}
+    {% endif %}
+  </div>
+</div></div></div></div>
+{% endblock %}

@@ -90,7 +90,7 @@ pjax.request = async (opt) => {
       window.history.replaceState(currentState, null, meta.url);
     }
     if (meta.title) document.title = meta.title;
-    for (const fragment of data.fragments) {
+    const fragments = data.fragments.map((fragment) => {
       if (process.env.NODE_ENV !== 'production') {
         if (fragment.html === undefined) {
           throw new Error("Fragement should contain 'html'");
@@ -114,12 +114,14 @@ pjax.request = async (opt) => {
           throw new Error('Unable to get target fragment from fragment id');
         }
       }
-      $target.trigger('vjContentRemove');
-      await withTransitionCallback(() => {
-        $target.replaceWith($el);
-        $el.trigger('vjContentNew');
-      });
-    }
+      return { $target, $el };
+    });
+    if (!fragments.length) return;
+    await withTransitionCallback(() => {
+      for (const { $target } of fragments) $target.trigger('vjContentRemove');
+      for (const { $target, $el } of fragments) $target.replaceWith($el);
+      for (const { $el } of fragments) $el.trigger('vjContentNew');
+    });
   } catch (err) {
     if (!err.aborted) {
       Notification.error(err.message);

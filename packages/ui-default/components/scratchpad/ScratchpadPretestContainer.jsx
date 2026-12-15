@@ -27,19 +27,20 @@ const mapDispatchToProps = (dispatch) => ({
 
 export default connect(mapStateToProps, mapDispatchToProps)(class ScratchpadPretestContainer extends React.PureComponent {
   render() {
+    const copylc = document.documentElement.classList.contains('copylc-ui');
     return (
       <Panel
         title={(
           <span>
             <Icon name="edit" />
             {' '}
-            {i18n('Pretest')}
+            {i18n(copylc ? 'copylc.editorTerminal' : 'Pretest')}
           </span>
         )}
       >
-        <Allotment>
+        <Allotment defaultSizes={copylc ? [40, 60] : undefined}>
           <DataInput
-            title={i18n('Input')}
+            title={i18n(copylc ? 'copylc.pretestInputPlaceholder' : 'Input')}
             value={this.props.input}
             onChange={(v) => this.props.handleDataChange('input', v)}
           />

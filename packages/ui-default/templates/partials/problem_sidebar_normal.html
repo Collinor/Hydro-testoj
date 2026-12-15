@@ -106,11 +106,13 @@
           <span class="icon icon-download"></span> {{ _('Download') }}
         </a></li>
       {% endif %}
+      {% block problem_sidebar_copy %}
       {% if handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
         <li class="menu__item nojs--hide"><a class="menu__link" href="javascript:;" name="problem-sidebar__copy">
           <span class="icon icon-copy"></span> {{ _('Copy') }}
         </a></li>
       {% endif %}
+      {% endblock %}
     {% endif %}
     </ol>
   </div>

@@ -25,6 +25,7 @@ export function ToolbarButtonComponent(props) {
     onClick,
     className,
     children,
+    tabIndex = -1,
     ...rest
   } = props;
   const cn = classNames(className, 'scratchpad__toolbar__item scratchpad__toolbar__button', {
@@ -35,7 +36,7 @@ export function ToolbarButtonComponent(props) {
   return (
     <button
       {...rest}
-      tabIndex="-1"
+      tabIndex={tabIndex}
       className={cn}
       onClick={() => !disabled && onClick && onClick()}
     >

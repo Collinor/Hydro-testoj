@@ -1,0 +1,30 @@
+<section class="section copylc-bubble-settings nojs--hide" data-copylc-bubble-settings aria-labelledby="copylc-bubble-title">
+  <div class="section__header"><h2 class="section__title" id="copylc-bubble-title">{{ _('copylc.dynamicBackground') }}</h2></div>
+  <div class="section__body">
+    <label class="copylc-bubble-settings__toggle"><input type="checkbox" data-copylc-bubble-enabled checked> {{ _('copylc.enableDynamicBackground') }}</label>
+    <p class="copylc-muted" data-copylc-background-description>{{ _('copylc.bubbleDescription') }}</p>
+    <fieldset data-copylc-bubble-controls>
+      <legend class="copylc-sr-only">{{ _('copylc.backgroundTheme') }}</legend>
+      <div class="copylc-background-options" role="radiogroup" aria-label="{{ _('copylc.backgroundTheme') }}">
+        <label class="copylc-background-option"><input type="radio" name="copylc-background-theme" value="bubbles" checked data-copylc-background-theme><span>{{ _('copylc.bubbles') }}</span></label>
+        <label class="copylc-background-option"><input type="radio" name="copylc-background-theme" value="ripples" data-copylc-background-theme><span>{{ _('copylc.ripples') }}</span></label>
+        <label class="copylc-background-option"><input type="radio" name="copylc-background-theme" value="waves" data-copylc-background-theme><span>{{ _('copylc.waves') }}</span></label>
+      </div>
+      <details class="copylc-bubble-settings__palette">
+        <summary>{{ _('copylc.bubbleColors') }}</summary>
+        <label class="copylc-bubble-settings__toggle"><input type="checkbox" data-copylc-bubble-follow checked> {{ _('copylc.bubbleFollowTheme') }}</label>
+        <div class="copylc-bubble-settings__colors" data-copylc-bubble-palette></div>
+        <button type="button" class="copylc-button" data-copylc-bubble-add>{{ _('copylc.bubbleAddColor') }}</button>
+      </details>
+      <div class="copylc-bubble-settings__ranges">
+        <label>{{ _('copylc.backgroundSize') }} <output data-copylc-bubble-output="size"></output><input type="range" data-copylc-bubble-range="size" aria-describedby="copylc-bubble-size-help"></label>
+        <label>{{ _('copylc.bubbleSpeed') }} <output data-copylc-bubble-output="speed"></output><input type="range" data-copylc-bubble-range="speed" aria-describedby="copylc-bubble-multiplier-help"><span class="copylc-bubble-settings__ticks" data-copylc-bubble-ticks="speed" aria-hidden="true"></span></label>
+        <label>{{ _('copylc.bubbleDensity') }} <output data-copylc-bubble-output="density"></output><input type="range" data-copylc-bubble-range="density" aria-describedby="copylc-bubble-multiplier-help"><span class="copylc-bubble-settings__ticks" data-copylc-bubble-ticks="density" aria-hidden="true"></span></label>
+      </div>
+      <p id="copylc-bubble-size-help" class="copylc-muted">{{ _('copylc.bubbleSizeHelp') }}</p>
+      <p id="copylc-bubble-multiplier-help" class="copylc-muted">{{ _('copylc.backgroundMultiplierHelp') }}</p>
+    </fieldset>
+    <button type="button" class="copylc-button" data-copylc-bubble-reset>{{ _('copylc.bubbleReset') }}</button>
+    <p class="copylc-muted" data-copylc-bubble-status role="status" aria-live="polite"></p>
+  </div>
+</section>
