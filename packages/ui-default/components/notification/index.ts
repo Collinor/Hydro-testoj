@@ -1,5 +1,5 @@
 import { MantineProvider } from '@mantine/core';
-import { Notifications, notifications, type NotificationData } from '@mantine/notifications';
+import { type NotificationData, Notifications, notifications } from '@mantine/notifications';
 import $ from 'jquery';
 import React from 'react';
 import { theme } from 'vj/components/mantine.page';

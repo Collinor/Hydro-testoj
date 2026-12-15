@@ -26,7 +26,7 @@ export async function readPracticeHistory(
   onLatest: (problem: PracticeProblem | undefined) => void,
 ): Promise<PracticeProblem | undefined> {
   const profile = await readJson(new URL(profileUrl, location.href), signal);
-  if (!Array.isArray(profile.pdocs)) throw new Error();
+  if (!Array.isArray(profile.pdocs)) throw new TypeError();
   const accepted = new Set(profile.pdocs.map((problem: PracticeProblem) => problem.docId));
   for (let page = 1; !signal.aborted; page++) {
     const url = new URL(recordsUrl, location.href);

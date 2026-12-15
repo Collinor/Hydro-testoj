@@ -210,6 +210,9 @@ for (const pkg of modules) {
     if (!files.includes('src') && !files.filter((i) => i.endsWith('.ts')).length && pkg !== 'packages/utils') continue;
     config.references.push({ path: pkg });
     const origConfig = (files.includes('src') ? configSrc : configFlat)(pkg);
+    if (pkg === 'packages/copylc-ui') {
+        origConfig.files = ['frontend/theme.ts', 'frontend/themes.json', 'frontend/monaco-colors.json', 'frontend/library-cover.json'];
+    }
     const expectedConfig = JSON.stringify(pkg.startsWith('modules/') ? withoutTypes(origConfig) : origConfig);
     tryUpdate(path.resolve(basedir, 'tsconfig.json'), expectedConfig);
     if (!files.includes('src')) continue;

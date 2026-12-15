@@ -3,6 +3,8 @@ import editorThemes from 'monaco-themes/themes/themelist.json';
 import monacoBindings from './monaco-colors.json';
 import configuration from './themes.json';
 
+declare const UiContext: { cdn_prefix: string };
+
 export type ThemeName = 'light' | 'dark';
 export interface ThemeGroup {
   colors: Record<string, string>;

@@ -10,6 +10,7 @@ permissions:
 env:
   CI: true
   YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
+  YARN_NPM_REGISTRY_SERVER: https://registry.npmjs.org
 
 jobs:
   copylc:
