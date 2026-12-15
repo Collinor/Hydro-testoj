@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { build, buildSync } from 'esbuild';
 import { test } from 'node:test';
+import nunjucks from 'nunjucks';
 import { environment, launchBrowser, packageRoot, root, styles } from './helpers.mjs';
 
 const require = createRequire(import.meta.url);
@@ -12,9 +13,34 @@ const bundle = buildSync({
     entryPoints: [resolve(packageRoot, 'frontend/choices.ts')], bundle: true, write: false, format: 'iife', globalName: 'ChoicesTest',
     alias: { '@hydrooj/ui-default': resolve(packageRoot, 'frontend/api.ts') },
 }).outputFiles[0].text;
-const { contentLanguage, contentObject } = await import(`data:text/javascript;base64,${Buffer.from(buildSync({
+const { contentLanguage, contentObject, selectStatement } = await import(`data:text/javascript;base64,${Buffer.from(buildSync({
     entryPoints: [resolve(packageRoot, 'rendering/content.ts')], bundle: true, write: false, format: 'esm',
 }).outputFiles[0].text).toString('base64')}`);
+
+test('statement fragments keep one language bar and preserve contest and file selection', () => {
+    const renderer = new nunjucks.Environment(new nunjucks.FileSystemLoader(resolve(packageRoot, 'templates')));
+    renderer.addGlobal('typeof', (value) => typeof value);
+    renderer.addFilter('selectStatement', selectStatement);
+    renderer.addFilter('statementRender', ({ selected }, problem, contest) => {
+        assert.equal(contest, 'test-contest');
+        return selected.content;
+    });
+    const fragment = renderer.render('partials/problem_description.html', {
+        stmtLangs: ['en', 'zh'], activeLang: 'en', stmtFiles: ['other.md'], _: () => 'zh',
+        statements: [
+            { lang: 'en', name: 'other.md' }, { lang: 'zh', name: 'first.md' },
+            { lang: 'zh', name: 'second.md', content: 'Selected statement' },
+        ],
+        handler: { ctx: { i18n: { get: (_key, value) => value } }, request: { query: { file: 'second.md', tid: 'test-contest' } } },
+        pdoc: { docId: 1, data: ['test'], config: {} }, tdoc: { docId: 'test-contest', docType: 1 },
+        model: { document: { TYPE_CONTEST: 1 } },
+    });
+    assert.equal(fragment.match(/copylc-problem-languages/g)?.length, 1);
+    assert.match(fragment, /Selected statement/);
+    assert.match(fragment, /lang=en&amp;tid=test-contest/);
+    assert.match(fragment, /statement-file-tab tab--active[^>]*lang=zh&amp;file=second\.md/);
+    assert.doesNotMatch(fragment, /other\.md/);
+});
 
 function languageSelector(content, language) {
     return environment.render('copylc/problem-languages.html', {

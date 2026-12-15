@@ -1,7 +1,8 @@
 {% extends "layout/basic.html" %}
-{% set langs = pdoc.content|contentLang %}
-{% set preferredLang = pdoc.content|contentLanguage(handler.request.query.lang or _('__id')) %}
-{% set renderredContent = pdoc.content|content(preferredLang, pdoc.html) %}
+{% set langs = stmtLangs or pdoc.content|contentLang %}
+{% set statement = statements|selectStatement(langs, handler.request.query.lang or _('__id'), handler.request.query.file) %}
+{% set preferredLang = statement.language %}
+{% set renderredContent = statement|statementRender(pdoc, handler.request.query.tid) %}
 {% block content %}
 <script>
 {{ set(UiContext, {
@@ -109,7 +110,6 @@
         <div class="section__header non-scratchpad--hide">
           <h1 class="section__title">{{ pdoc.title }}</h1>
         </div>
-        {% include "copylc/problem-languages.html" %}
         {% include "partials/problem_description.html" %}
       </div></div>
     </div>

@@ -14,6 +14,8 @@
 
 ## 本机一键部署
 
+Windows 构建临时文件统一放在仓库的 `.cache/deploy-temp`，入口为本次构建设置 `TEMP` 和 `TMP`，避免系统临时目录中 esbuild 文件删除被拒绝。该目录不提交。
+
 在仓库根目录执行 `node packages/copylc-ui/scripts/deploy.mjs`。前置条件是已安装本仓库 Yarn 依赖，Windows 可运行 Node/Yarn、Ubuntu WSL 中存在已确认的 root Hydro/PM2 环境，且 `/root/.hydro/addon.json` 已启用 ui-default 与当前仓库 CopyLC、未同时启用 SixthUI。脚本不切换 UI 或修改数据库；数据库配置使用当前环境已核实的 `/root/.hydro/config.json` 的 `uri`，PM2 使用已保存的绝对 Node 命令、包装脚本和当前仓库工作目录。
 
 入口读取 WSL 发行版状态，执行 `yarn build:ui`，调用 `scripts/deploy-wsl.sh` 检查插件、已保存的 PM2 配置、MongoDB、sandbox 5050 及 `server.host=0.0.0.0`、`server.port=8888`，仅重启既有 `hydrooj` 进程。等待本次 CopyLC 模板初始化及 HTTP200，最多300秒；核实8888监听后验证 Windows 首页、JS/CSS摘要和当前CSS源码。任一步失败均以非零状态退出并保留服务日志；不会安装依赖、重建进程、清理数据或重启sandbox，不创建或启动计划任务，也不配置开机启动或改写 PM2 持久配置。运行前须确保当前 WSL 会话可持续运行；脚本成功后仍须执行适用的浏览器测试。Linux配套脚本由Windows入口调用，无需单独运行。

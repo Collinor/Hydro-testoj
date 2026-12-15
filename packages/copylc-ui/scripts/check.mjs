@@ -30,7 +30,11 @@ const parsed = ts.parseJsonConfigFileContent({
         'packages/ui-default/index.ts',
         'packages/hydrooj/src/settings.ts',
     ],
-    compilerOptions: { ...config.config.compilerOptions, noEmit: true, composite: false, incremental: false },
+    compilerOptions: {
+        ...config.config.compilerOptions,
+        paths: { ...config.config.compilerOptions.paths, 'markdown-it': ['./node_modules/markdown-it'] },
+        noEmit: true, composite: false, incremental: false,
+    },
 }, ts.sys, root);
 const program = ts.createProgram(parsed.fileNames, parsed.options);
 const diagnostics = [...parsed.errors, ...ts.getPreEmitDiagnostics(program)];

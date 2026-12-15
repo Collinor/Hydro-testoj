@@ -5,6 +5,7 @@ import { convert } from 'html-to-text';
 import jsesc from 'jsesc';
 import nunjucks from 'nunjucks';
 import * as status from '@hydrooj/common/status';
+import { renderStatement } from '@hydrooj/ui-default/backendlib/contentRenderer';
 import markdown from '@hydrooj/ui-default/backendlib/markdown';
 import { ensureTag, xss } from '@hydrooj/ui-default/backendlib/markdown-it-xss';
 import * as misc from '@hydrooj/ui-default/backendlib/misc';
@@ -12,7 +13,7 @@ import { getAlphabeticId } from '@hydrooj/utils/lib/utils';
 import {
     avatar, Context, difficultyAlgorithm, PERM, PRIV, STATUS, yaml,
 } from 'hydrooj';
-import { contentLanguage, contentObject } from './content';
+import { contentLanguage, contentObject, selectStatement } from './content';
 import { libraryBestScores } from './library-score';
 import { CopyLCLoader } from './loader';
 import { problemCoverVersions } from './problem-cover';
@@ -65,6 +66,11 @@ function createEnvironment(loader: CopyLCLoader) {
             content = content[language] || content[languages.find((key) => key.startsWith(language))] || content[languages[0]];
         }
         return ensureTag(html ? xss.process(content) : markdown.render(content));
+    });
+    environment.addFilter('selectStatement', selectStatement);
+    environment.addFilter('statementRender', ({ selected, language }, pdoc, tid) => {
+        if (selected) return renderStatement(selected, { pdoc, tid });
+        return pdoc?.content ? environment.getFilter('content')(pdoc.content, language, pdoc.html) : '';
     });
     environment.addFilter('contentLang', (value) => {
         const content = contentObject(value);

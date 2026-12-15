@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,6 +14,10 @@ function run(command, args) {
 
 assert.equal(process.platform, 'win32', 'Run this launcher from Windows with Ubuntu WSL and the existing root PM2 service.');
 run('wsl.exe', ['-l', '-v']);
+const buildTemporaryDirectory = resolve(repositoryRoot, '.cache/deploy-temp');
+mkdirSync(buildTemporaryDirectory, { recursive: true });
+process.env.TEMP = buildTemporaryDirectory;
+process.env.TMP = buildTemporaryDirectory;
 run('cmd.exe', ['/d', '/s', '/c', 'yarn build:ui']);
 const linuxRoot = execFileSync('wsl.exe', ['-d', 'Ubuntu', '-u', 'root', '--exec', 'wslpath', '-u', repositoryRoot.replaceAll('\\', '/')],
     { encoding: 'utf8' }).trim();

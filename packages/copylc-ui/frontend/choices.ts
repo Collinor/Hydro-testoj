@@ -282,8 +282,22 @@ export function initializeChoices() {
   };
   refresh();
   $(document).on('vjContentNew.copylcChoices', refresh);
+  const description = '[data-fragment-id="problem-description"]';
+  let restoreFocus = '';
+  $(document).on('vjContentRemove.copylcChoices', description, (event) => {
+    const focused = document.activeElement;
+    if (!focused || !event.currentTarget.contains(focused)) return;
+    if (focused.matches('.copylc-problem-languages [data-lang]')) restoreFocus = '.copylc-problem-languages .tab--active';
+    if (focused.matches('.statement-file-tab')) restoreFocus = '.statement-file-tab.tab--active';
+  });
+  $(document).on('vjContentNew.copylcChoices', description, (event) => {
+    if (!restoreFocus) return;
+    const fragment: HTMLElement = event.currentTarget;
+    fragment.querySelector<HTMLElement>(restoreFocus)?.focus({ preventScroll: true });
+    restoreFocus = '';
+  });
   window.addEventListener('pagehide', () => {
-    $(document).off('vjContentNew.copylcChoices', refresh);
+    $(document).off('.copylcChoices');
     for (const dispose of groups.values()) dispose();
     groups.clear();
   }, { once: true });

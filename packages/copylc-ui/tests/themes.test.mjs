@@ -142,7 +142,7 @@ test('all CopyLC color values live in the palette and references are complete an
         .filter((file) => /\.(?:ts|css|html)$/.test(file));
     const contents = sources.map((file) => {
         const source = readFileSync(file, 'utf8');
-        assert.doesNotMatch(source, /(?:#|%23)[\da-f]{3,8}\b|(?:rgba?|hsla?|oklch|oklab|color)\([^)]*\)/i,
+        assert.doesNotMatch(source, /(?:#|%23)[\da-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|color)\([^)]*\)/i,
             `Move color values from ${file} to frontend/themes.json`);
         return source;
     }).join('\n');
