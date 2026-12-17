@@ -147,10 +147,14 @@ test('tall backgrounds scroll proportionally from the top with a speed cap and r
         assert.equal((await measure()).height, 9000 * await page.evaluate(() => document.documentElement.clientWidth) / 900);
         await page.locator('[data-copylc-image-enabled]').uncheck();
         assert.equal(await page.locator('.copylc-image-background').count(), 0);
-        await page.evaluate(() => scrollTo(0, 0));
-        await page.locator('[data-copylc-image-enabled]').focus();
+        await page.locator('[data-copylc-image-enabled]').evaluate((control) => {
+            control.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        });
         await page.keyboard.press('Space');
         await selected(page, 'tall-9000.svg');
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        assert.equal(await page.evaluate(() => scrollY), 0);
         await page.waitForFunction(() => document.querySelector('.copylc-image-background img').getBoundingClientRect().top === 0);
         assert.equal((await measure()).top, 0);
     } finally { await context.close(); }

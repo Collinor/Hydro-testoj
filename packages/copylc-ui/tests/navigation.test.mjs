@@ -475,9 +475,14 @@ test('rectangular navigation replaces crowded Chinese labels with named icons an
                     assert.equal(await tooltip.evaluate((node) => node.matches(':popover-open')), true);
                     assert.equal(await tooltip.textContent(), chinese.homepage);
                     assert.equal(await first.evaluate((node) => getComputedStyle(node).outlineStyle), 'solid');
-                    const bubble = await tooltip.boundingBox();
-                    const icon = await first.locator('svg').boundingBox();
-                    assert.ok(Math.abs(bubble.x + bubble.width / 2 - icon.x - icon.width / 2) <= 1);
+                    await settleNavigation(page);
+                    const centers = await first.evaluate((link) => {
+                        const label = document.getElementById('copylc-navigation-tooltip');
+                        const bubble = label.getBoundingClientRect();
+                        const icon = link.querySelector('svg').getBoundingClientRect();
+                        return { bubble: bubble.x + bubble.width / 2, icon: icon.x + icon.width / 2 };
+                    });
+                    assert.ok(Math.abs(centers.bubble - centers.icon) <= 1, JSON.stringify({ width, key, centers }));
                     assert.equal(await tooltip.evaluate((node) => node.scrollWidth > node.clientWidth
                         || node.scrollHeight > node.clientHeight), false);
                     await page.keyboard.press('Escape');
