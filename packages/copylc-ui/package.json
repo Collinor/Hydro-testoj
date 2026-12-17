@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "node --test tests/loader.test.mjs tests/browser.mjs tests/assets.test.mjs tests/themes.test.mjs tests/component-settings.test.mjs tests/navigation.test.mjs tests/activity.test.mjs tests/choices.test.mjs tests/sidebar.test.mjs tests/profile.test.mjs tests/categories.test.mjs tests/pretest.test.mjs tests/bubbles.test.mjs tests/image-background.test.mjs tests/page-motion.test.mjs tests/pjax.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/loader.test.mjs tests/browser.mjs tests/assets.test.mjs tests/themes.test.mjs tests/component-settings.test.mjs tests/navigation.test.mjs tests/activity.test.mjs tests/choices.test.mjs tests/sidebar.test.mjs tests/profile.test.mjs tests/categories.test.mjs tests/pretest.test.mjs tests/bubbles.test.mjs tests/image-background.test.mjs tests/page-motion.test.mjs tests/pjax.test.mjs",
     "test:live": "node tests/live.mjs",
     "test:library": "node --test tests/library.test.mjs",
     "test:library-cards": "node --test tests/library-cards.test.mjs",

@@ -32,6 +32,13 @@ jobs:
       - name: Install browser
         run: yarn workspace @hydrooj/copylc-ui playwright install --with-deps chromium
       - name: Test templates, workbench and lifecycle
-        run: yarn workspace @hydrooj/copylc-ui test
+        shell: bash
+        env:
+          NODE_OPTIONS: --test-reporter=tap
+        run: |
+          yarn workspace @hydrooj/copylc-ui test | tee "$RUNNER_TEMP/copylc.tap" || {
+            awk '/^not ok / { failure = $0 } failure && /^  location: / { print "::error::" failure " " $0; failure = "" }' "$RUNNER_TEMP/copylc.tap"
+            exit 1
+          }
       - name: Build default UI assets used by CopyLC
         run: yarn build:ui
