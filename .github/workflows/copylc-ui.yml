@@ -37,7 +37,14 @@ jobs:
           NODE_OPTIONS: --test-reporter=tap
         run: |
           yarn workspace @hydrooj/copylc-ui test | tee "$RUNNER_TEMP/copylc.tap" || {
-            awk '/^not ok / { failure = $0 } failure && /^  location: / { print "::error::" failure " " $0; failure = "" }' "$RUNNER_TEMP/copylc.tap"
+            awk '
+              /^not ok / { failure = $0; location = "" }
+              failure && /^  location: / { location = $0 }
+              failure && /tests\/.*\.mjs:[0-9]+:[0-9]+/ && !/^  location: / {
+                print "::error::" failure " " $0; failure = ""
+              }
+              failure && /^  \.\.\./ { print "::error::" failure " " location; failure = "" }
+            ' "$RUNNER_TEMP/copylc.tap"
             exit 1
           }
       - name: Build default UI assets used by CopyLC

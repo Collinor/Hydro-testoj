@@ -139,8 +139,19 @@ test('problem language rail fits its options and keeps the animated marker align
         assert.equal(rapid.overflow, false);
         assert.notEqual(await page.locator('[aria-selected="true"]').evaluate((node) => getComputedStyle(node).outlineStyle), 'none');
         await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.waitForFunction(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+        await measure();
         await page.keyboard.press('Home');
         await page.evaluate(() => new Promise(requestAnimationFrame));
+        const reduced = await page.locator('.copylc-choice-indicator').evaluate((node) => ({
+            animations: node.getAnimations().map((animation) => ({
+                transition: animation instanceof CSSTransition, duration: animation.effect.getTiming().duration,
+            })),
+            language: document.querySelector('[aria-selected="true"]').dataset.lang,
+        }));
+        assert.equal(reduced.language, 'en');
+        assert.ok(reduced.animations.every(({ transition, duration }) => transition && duration <= 0.01), JSON.stringify(reduced));
+        await measure();
         assert.equal(await page.locator('.copylc-choice-indicator').evaluate((node) => node.getAnimations().length), 0);
         assert.deepEqual(errors, []);
     } finally { await browser.close(); }

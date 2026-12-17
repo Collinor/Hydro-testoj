@@ -160,6 +160,8 @@ test('streamed components are transparent before their first frame and never hid
         for (const reducedMotion of ['no-preference', 'reduce']) {
             const page = await browser.newPage({ reducedMotion });
             await page.goto(`http://127.0.0.1:${server.address().port}`);
+            await page.waitForFunction(() => window.paintSamples.length >= 3
+                && window.paintSamples.slice(-3).every((frame) => frame.some(({ id }) => id === 'plain')));
             await page.waitForFunction(() => ['first', 'waiting', 'plain'].every((id) => {
                 const element = document.getElementById(id);
                 return getComputedStyle(element).opacity === '1' && !element.getAnimations().length;

@@ -126,6 +126,8 @@ test('the complete navigation paints before deferred runtime downloads without a
                 loading.catch(() => {});
                 await requestGate.promise;
                 await page.waitForFunction(() => document.querySelector('[data-copylc-navigation]')?.hasAttribute('data-copylc-nav-ready'));
+                await page.evaluate(() => document.fonts.ready);
+                await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
                 const inspect = () => page.locator('.copylc-nav').evaluate((nav) => [...nav.querySelectorAll(
                     '.copylc-brand, [data-copylc-nav-primary], .copylc-nav__tools > *, .copylc-nav__account > *',
                 )].map((element) => {

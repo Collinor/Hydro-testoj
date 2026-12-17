@@ -115,8 +115,10 @@ test('tall backgrounds scroll proportionally from the top with a speed cap and r
             viewport: innerHeight, width: document.documentElement.scrollWidth,
         }));
         for (const height of [1800, 9000]) {
-            await page.evaluate(() => scrollTo(0, 0));
+            await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
             await select(height);
+            await page.waitForFunction(() => scrollY === 0
+                && document.querySelector('.copylc-image-background img').getBoundingClientRect().top === 0);
             const first = await measure();
             assert.equal(first.top, 0);
             assert.equal(first.height, height * await page.evaluate(() => document.documentElement.clientWidth) / 900);
@@ -136,11 +138,12 @@ test('tall backgrounds scroll proportionally from the top with a speed cap and r
             }
         }
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.waitForTimeout(80);
+        await page.waitForFunction(() => document.querySelector('.copylc-image-background img').getBoundingClientRect().top === 0);
         assert.equal((await measure()).top, 0);
         await page.emulateMedia({ reducedMotion: 'no-preference' });
         await page.setViewportSize({ width: 450, height: 600 });
-        await page.waitForTimeout(80);
+        await page.waitForFunction(() => document.querySelector('.copylc-image-background img').getBoundingClientRect().height
+            === 9000 * document.documentElement.clientWidth / 900);
         assert.equal((await measure()).height, 9000 * await page.evaluate(() => document.documentElement.clientWidth) / 900);
         await page.locator('[data-copylc-image-enabled]').uncheck();
         assert.equal(await page.locator('.copylc-image-background').count(), 0);
@@ -148,7 +151,7 @@ test('tall backgrounds scroll proportionally from the top with a speed cap and r
         await page.locator('[data-copylc-image-enabled]').focus();
         await page.keyboard.press('Space');
         await selected(page, 'tall-9000.svg');
-        await page.waitForTimeout(80);
+        await page.waitForFunction(() => document.querySelector('.copylc-image-background img').getBoundingClientRect().top === 0);
         assert.equal((await measure()).top, 0);
     } finally { await context.close(); }
 });

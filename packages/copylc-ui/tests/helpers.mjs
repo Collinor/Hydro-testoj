@@ -87,6 +87,10 @@ export function replaceNavigation(html, context) {
 
 export async function settleNavigation(page) {
     await page.locator('.copylc-header').evaluate(async (header) => {
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        await Promise.all(header.getAnimations({ subtree: true }).map((animation) => animation.finished.catch(() => {})));
         await new Promise(requestAnimationFrame);
         await Promise.all(header.getAnimations({ subtree: true }).map((animation) => animation.finished.catch(() => {})));
     });

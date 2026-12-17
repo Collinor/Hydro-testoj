@@ -523,6 +523,7 @@ test('tick labels keep endpoints and integers first without colliding after cont
         for (const width of [1440, 390, 320, 160, 768]) {
             await page.setViewportSize({ width, height: 900 });
             await page.evaluate(() => document.fonts.ready);
+            await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
             await page.waitForFunction(() => [...document.querySelectorAll('[data-copylc-bubble-ticks]')].every((track) => {
                 const labels = [...track.querySelectorAll('.copylc-bubble-settings__tick > span')]
                     .filter((label) => getComputedStyle(label).visibility !== 'hidden').map((label) => label.getBoundingClientRect());

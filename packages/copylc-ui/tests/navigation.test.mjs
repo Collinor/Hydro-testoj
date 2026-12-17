@@ -482,6 +482,7 @@ test('rectangular navigation replaces crowded Chinese labels with named icons an
                         || node.scrollHeight > node.clientHeight), false);
                     await page.keyboard.press('Escape');
                     assert.equal(await tooltip.evaluate((node) => node.matches(':popover-open')), false);
+                    await page.mouse.move(page.viewportSize().width / 2, page.viewportSize().height / 2);
                     await first.hover();
                     await tooltip.waitFor();
                 }
