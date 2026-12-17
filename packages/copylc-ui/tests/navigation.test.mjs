@@ -139,7 +139,9 @@ test('dynamic opacity clears both endpoints and keeps frosting fixed without fad
                 drawing.fillRect(0, 0, 1, 1);
                 return drawing.getImageData(0, 0, 1, 1).data[3];
             });
-            assert.equal(backgroundAlpha, Math.round(255 * Number(value) / 100));
+            const expectedAlpha = 255 * Number(value) / 100;
+            assert.ok(Math.abs(backgroundAlpha - expectedAlpha) <= 0.5,
+                `Expected the nearest 8-bit alpha to ${expectedAlpha} at ${value}%, got ${backgroundAlpha}`);
             const filter = await header.evaluate((node) => getComputedStyle(node, '::before').backdropFilter);
             assert.ok((await header.locator('.copylc-nav__utilities > button, .copylc-nav__drag')
                 .evaluateAll((elements) => elements.map((node) => getComputedStyle(node).backdropFilter))).every((backdrop) => backdrop === 'none'));
